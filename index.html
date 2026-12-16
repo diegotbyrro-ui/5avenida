@@ -73,6 +73,29 @@ body.step1 .bgblur,body.step2 .bgblur{opacity:1}
 body.step1 .fase,body.step2 .fase{opacity:0!important}
 /* render 3D da sala */
 .isobox.is-render img{border-radius:18px;box-shadow:0 50px 90px -40px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.06)}
+.lays button em.ft{border-color:rgba(232,207,173,.8);background:rgba(214,170,110,.16)}
+.fotos3d{position:absolute;left:28px;bottom:34px;z-index:6;display:flex;align-items:center;gap:14px;padding:8px 20px 8px 8px;border-radius:16px;background:rgba(5,10,13,.74);border:1px solid var(--line);backdrop-filter:blur(10px);color:#fff;text-align:left;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .4s,transform .4s,border-color .25s}
+body.step2 .fotos3d.has{opacity:1;pointer-events:auto;transform:none}
+.fotos3d:hover,.fotos3d:focus-visible{border-color:rgba(232,207,173,.7)}
+.fotos3d .th{display:flex}
+.fotos3d .th img{width:54px;height:54px;border-radius:10px;object-fit:cover;border:2px solid rgba(5,10,13,.95);margin-left:-16px}
+.fotos3d .th img:first-child{margin-left:0}
+.fotos3d b{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze-l);font-weight:600}
+.fotos3d small{display:block;font-size:12px;opacity:.72;margin-top:4px}
+.lbx{position:fixed;inset:0;z-index:300;background:rgba(3,6,8,.95);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s;touch-action:pan-y}
+.lbx.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s}
+@media (min-width:1021px){.isoarea.hasF .zoomTip{left:auto;right:12px;transform:none}}
+.lbx figure{margin:0;max-width:min(90vw,1500px);text-align:center}
+.lbx img{max-width:100%;max-height:80vh;border-radius:12px;box-shadow:0 40px 80px -30px #000;display:block;margin:0 auto;user-select:none;-webkit-user-drag:none}
+.lbx figcaption{margin-top:14px;font-size:14px;color:rgba(255,255,255,.85)}
+.lbx figcaption span{opacity:.5;margin-left:12px;font-size:11px;letter-spacing:.16em}
+.lbx .lbX,.lbx .lbNv{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:24px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:background .25s}
+.lbx .lbX{top:22px;right:22px}
+.lbx .lbNv{top:50%;transform:translateY(-50%)}
+.lbx .lbPrev{left:22px}.lbx .lbNext{right:22px}
+.lbx .lbX:hover,.lbx .lbNv:hover{background:rgba(214,170,110,.28)}
+.lbx .lbNote{position:absolute;bottom:16px;left:0;right:0;margin:0;text-align:center;font-size:11px;color:rgba(255,255,255,.45)}
+@media (max-width:1020px){.fotos3d{position:relative;left:auto;bottom:auto;order:5;margin:12px 12px 0;align-self:flex-start;display:none}body.step2 .fotos3d.has{display:flex}.lbx .lbNv{top:auto;bottom:52px;transform:none}}
 .lays button em{font-style:normal;font-size:8.5px;font-weight:700;letter-spacing:.14em;padding:3px 6px;border-radius:4px;border:1px solid rgba(232,207,173,.5);color:var(--bronze-l);margin-left:8px}
 #svDim{pointer-events:none}
 #svHL{pointer-events:none;mix-blend-mode:screen}
@@ -461,6 +484,7 @@ footer{background:var(--bg);border-top:1px solid var(--line);overflow:hidden}
       <button data-step="1" id="cbAndar" disabled>Andar</button><i>›</i>
       <button data-step="2" id="cbSala" disabled>Sala</button>
     </div>
+    <button class="fotos3d" id="fotos3d" type="button" aria-label="Ver fotos do ambiente"><span class="th" id="f3th"></span><span><b>Fotos do ambiente</b><small id="f3n"></small></span></button>
     <aside class="panel" id="panel">
       <div class="pv" id="p1">
         <span class="eyebrow" id="p1Andar"></span>
@@ -658,6 +682,9 @@ const FL = {"w":1920,"h":1080,"floors":{"1":[[506.0,883.0],[508.0,883.0],[510.0,
 const ISO = {"w":2817,"h":1761,"salas":{"1":[[0.00701,0.5129],[0.08706,0.46524],[0.18376,0.66889],[0.10371,0.71655]],"2":[[0.08706,0.46524],[0.15163,0.42679],[0.24834,0.63044],[0.18376,0.66889]],"3":[[0.15163,0.42679],[0.21705,0.38784],[0.31375,0.59149],[0.24834,0.63044]],"4":[[0.21705,0.38784],[0.28095,0.3498],[0.37765,0.55345],[0.31375,0.59149]],"5":[[0.28095,0.3498],[0.34628,0.3109],[0.44298,0.51455],[0.37765,0.55345]],"6":[[0.56326,0.18171],[0.62868,0.14277],[0.72372,0.34292],[0.65831,0.38187]],"7":[[0.62868,0.14277],[0.6941,0.10382],[0.78914,0.30397],[0.72372,0.34292]],"8":[[0.6941,0.10382],[0.80868,0.03559],[0.87154,0.15975],[0.78463,0.21149],[0.81986,0.28568],[0.78914,0.30397]],"9":[[0.78463,0.21149],[0.87924,0.15516],[0.91871,0.19256],[0.94444,0.24033],[0.95354,0.2659],[0.842,0.33231]],"20":[[0.13601,0.74708],[0.20219,0.70768],[0.29232,0.8975],[0.22614,0.93691]],"19":[[0.20219,0.70768],[0.26676,0.66924],[0.35689,0.85906],[0.29232,0.8975]],"18":[[0.26676,0.66924],[0.33217,0.63029],[0.42231,0.82011],[0.35689,0.85906]],"17":[[0.33217,0.63029],[0.39759,0.59134],[0.48773,0.78116],[0.42231,0.82011]],"16":[[0.39759,0.59134],[0.46301,0.55239],[0.55314,0.74221],[0.48773,0.78116]],"15":[[0.46301,0.55239],[0.52834,0.51349],[0.61848,0.70332],[0.55314,0.74221]],"14":[[0.52834,0.51349],[0.59376,0.47455],[0.68389,0.66437],[0.61848,0.70332]],"13":[[0.59376,0.47455],[0.65765,0.4365],[0.74779,0.62633],[0.68389,0.66437]],"12":[[0.65765,0.4365],[0.72298,0.39761],[0.81312,0.58743],[0.74779,0.62633]],"11":[[0.72298,0.39761],[0.7884,0.35866],[0.87854,0.54848],[0.81312,0.58743]],"10":[[0.7884,0.35866],[0.83994,0.32797],[0.842,0.33231],[0.95354,0.2659],[0.97279,0.32085],[0.98173,0.38745],[0.97141,0.44893],[0.94068,0.50264],[0.87977,0.55107]]}};       // contornos das salas na planta isométrica
 /* versão das imagens: mude ao trocar qualquer imagem, para o navegador e o CDN buscarem a nova */
 const IMGV = "?v=20261216";
+/* fotos 3D por página do Caderno de Layouts: as pranchas 14, 38, 59, 61, 71 e 80 trazem essas fotos; 39, 51 e 65 são as salas decoradas de mesmo uso (107, 107+108 e 111) */
+const FOTOS_C = {"11":"Recepção","12b":"Sala de reunião","15":"Consultório","17":"Mesa com vista","18":"Escritório","21":"Mesa de trabalho","22":"Lounge","25":"Estações de trabalho","26":"Mesa oval","27":"Sala de reunião","28":"Sala de procedimento","29":"Recepção","30":"Cadeiras de procedimento","31":"Sala de reunião"};
+const FOTOS = {"14":["12b","11"],"38":["12b","11"],"39":["11","12b"],"51":["17","18"],"59":["15"],"61":["22","21"],"65":["15"],"71":["26","25","27"],"80":["31","30","29","28"]};
 const RENDERS = {"5":"r05.webp","6":"r06.webp","7":"r07.webp","8":"r08.webp","9":"r09.webp","11":"r11.webp","12":"r12.webp","13":"r13.webp","14":"r14.webp","15":"r15.webp","17":"r17.webp","18":"r18.webp","19":"r19.webp","20":"r20.webp","21":"r21.webp","23":"r23.webp","24":"r24.webp","25":"r25.webp","26":"r26.webp","27":"r27.webp","29":"r29.webp","30":"r30.webp","31":"r31.webp","32":"r32.webp","33":"r33.webp","35":"r35.webp","36":"r36.webp","37":"r37.webp","38":"r38.webp","39":"r39.webp","41":"r41.webp","42":"r42.webp","43":"r43.webp","44":"r44.webp","45":"r45.webp","47":"r47.webp","48":"r48.webp","49":"r49.webp","50":"r50.webp","51":"r51.webp","53":"r53.webp","54":"r54.webp","55":"r55.webp","56":"r56.webp","57":"r57.webp","59":"r59.webp","60":"r60.webp","61":"r61.webp","62":"r62.webp","63":"r63.webp","65":"r65.webp","66":"r66.webp","67":"r67.webp","68":"r68.webp","69":"r69.webp","71":"r71.webp","72":"r72.webp","73":"r73.webp","74":"r74.webp","75":"r75.webp","77":"r77.webp","78":"r78.webp","79":"r79.webp","80":"r80.webp","81":"r81.webp","83":"r83.webp","84":"r84.webp","85":"r85.webp","86":"r86.webp","87":"r87.webp","89":"r89.webp","90":"r90.webp","91":"r91.webp","92":"r92.webp","93":"r93.webp"};   // página do caderno → render 3D da sala (plantas/render/)
 const ICON = { gerador:'<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><rect x="18" y="36" width="84" height="56" rx="4"/><path d="M30 92v8M90 92v8M18 50h84"/><path d="M64 56L50 74h12l-4 14 16-20H62z" fill="currentColor"/></svg>' };
 let PICK = "";
@@ -829,7 +856,7 @@ const EX = (()=>{
     $("#p2Nome").innerHTML=j?`Salas <span class="gold">${g.salas.map(pad).join(" + ")}</span>`:`Sala <span class="gold">${pad(sala)}</span>`;
     $("#p2Area").textContent=(j?g.area:D.area[sala]+" m²");
     $("#p2N").textContent=g.layouts.length;
-    $("#lays").innerHTML=g.layouts.map((L,i)=>`<li><button data-i="${i}"><span>${pad(i+1)}</span>${L.uso}${RENDERS[parseInt(L.img.slice(1,3),10)]?"<em>3D</em>":""}</button></li>`).join("");
+    $("#lays").innerHTML=g.layouts.map((L,i)=>`<li><button data-i="${i}"><span>${pad(i+1)}</span>${L.uso}${FOTOS[parseInt(L.img.slice(1,3),10)]?'<em class="ft">Fotos</em>':""}</button></li>`).join("");
     $$("#lays button").forEach(b=>b.onclick=()=>{ layIdx=+b.dataset.i; showLayout(); });
     const own=ownGroup(sala), js=junGroups(sala), opts=[own,...js];
     $("#junBox").style.display=js.length?"":"none";
@@ -845,6 +872,7 @@ const EX = (()=>{
     $("#p2Note").textContent=useR?"Render ilustrativo feito a partir do layout do Caderno de Layouts. Mobiliário não incluso.":"Maquete gerada a partir do Caderno de Layouts. Imagens ilustrativas; mobiliário não incluso.";
     const src=(useR?"plantas/render/"+RENDERS[page]:"plantas/iso/"+L.img)+IMGV;
     $$("#lays button").forEach((b,i)=>b.classList.toggle("on",i===layIdx)); $("#p2Lay").textContent=pad(layIdx+1);
+    setFotos(FOTOS[page]||[]);
     const im=new Image(); im.onload=()=>{
       lbox.classList.toggle("is-render",useR); fit(lbox,im.naturalWidth/im.naturalHeight,useR?1500:1400,useR?.8:0);
       const back=front==="layA"?"layB":"layA"; const bi=$("#"+back), fi=$("#"+front);
@@ -854,6 +882,26 @@ const EX = (()=>{
     $("#picked").innerHTML=`Interesse: <b>${SITE.nomeAndar(andar)} · ${g.juncao?"Salas "+g.salas.map(pad).join("+"):"Sala "+pad(sala)}</b> · ${g.juncao?g.area:D.area[sala]+" m²"} · layout ${L.uso}`;
     PICK=`${SITE.nomeAndar(andar)}, ${g.juncao?"salas "+g.salas.map(pad).join("+"):"sala "+pad(sala)} (${g.juncao?g.area:D.area[sala]+" m²"}), layout ${L.uso}`;
   }
+  // fotos 3D dos ambientes (as mesmas que o Caderno de Layouts mostra ao lado da planta)
+  var FT=[],fi=0;
+  function setFotos(a){ FT=a; const b=$("#fotos3d"); b.classList.toggle("has",a.length>0); $("#isoarea").classList.toggle("hasF",a.length>0); if(!a.length) return;
+    $("#f3th").innerHTML=a.slice(0,3).map(n=>`<img src="plantas/fotos/f${n}-t.webp${IMGV}" alt="">`).join("");
+    $("#f3n").textContent=(a.length===1?"1 foto":a.length+" fotos")+" · ver em tela cheia"; }
+  const lbx=document.createElement("div"); lbx.className="lbx"; lbx.setAttribute("role","dialog"); lbx.setAttribute("aria-modal","true"); lbx.setAttribute("aria-label","Fotos do ambiente");
+  lbx.innerHTML=`<button class="lbX" type="button" aria-label="Fechar">×</button><button class="lbNv lbPrev" type="button" aria-label="Foto anterior">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="lbNv lbNext" type="button" aria-label="Próxima foto">›</button><p class="lbNote">Ambientes decorados do Caderno de Layouts. Imagens ilustrativas; mobiliário não incluso.</p>`;
+  document.body.appendChild(lbx);
+  function lbShow(i){ fi=(i+FT.length)%FT.length; const n=FT[fi], im=$("img",lbx);
+    im.src=`plantas/fotos/f${n}.webp${IMGV}`; im.alt=FOTOS_C[n];
+    $("figcaption",lbx).innerHTML=`${FOTOS_C[n]}<span>${fi+1} / ${FT.length}</span>`;
+    $$(".lbNv",lbx).forEach(b=>b.style.display=FT.length>1?"":"none"); }
+  function lbClose(){ lbx.classList.remove("on"); $("#fotos3d").focus(); }
+  $("#fotos3d").onclick=()=>{ if(!FT.length) return; lbShow(0); lbx.classList.add("on"); $(".lbX",lbx).focus(); };
+  $(".lbX",lbx).onclick=lbClose; $(".lbPrev",lbx).onclick=()=>lbShow(fi-1); $(".lbNext",lbx).onclick=()=>lbShow(fi+1);
+  lbx.addEventListener("click",e=>{ if(e.target===lbx||e.target.tagName==="FIGURE") lbClose(); });
+  addEventListener("keydown",e=>{ if(!lbx.classList.contains("on")) return;
+    if(e.key==="Escape") lbClose(); else if(e.key==="ArrowLeft") lbShow(fi-1); else if(e.key==="ArrowRight") lbShow(fi+1); });
+  let lbSx=null; lbx.addEventListener("pointerdown",e=>{ lbSx=e.clientX; });
+  lbx.addEventListener("pointerup",e=>{ if(lbSx!==null&&FT.length>1&&Math.abs(e.clientX-lbSx)>50) lbShow(fi+(e.clientX<lbSx?1:-1)); lbSx=null; });
   // leve inclinação 3D com o mouse + zoom (roda) e arraste na sala
   const Z={z:1,x:0,y:0,drag:null};
   function applyT(mx=0,my=0){ $$(".isobox").forEach(b=>{ const zoomed=b.id==="isoLay"&&Z.z>1.01;
