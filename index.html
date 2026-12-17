@@ -7,6 +7,7 @@
 <!-- SEO e compartilhamento: ao trocar de domínio, atualize as URLs abaixo -->
 <meta name="description" content="Empresarial 100% corporativo na Jatiúca, em Maceió: 220 salas de 41 a 61 m², 8 lojas, reconhecimento facial, elevadores inteligentes e 15 estações de recarga. Escolha andar, sala e layout.">
 <meta name="theme-color" content="#07090d">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="5ª Avenida Empresarial">
@@ -419,6 +420,93 @@ footer{background:var(--bg);border-top:1px solid var(--line);overflow:hidden}
   .fcols{grid-template-columns:1fr}.llogo{width:220px}.film{padding:0 14px}
   form{grid-template-columns:1fr}.visit>*{min-width:0}
 }
+/* ================= PLANTAS DOS PAVIMENTOS ================= */
+#pavimentos{padding:90px 0 60px;background:var(--bg)}
+.pvtabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:36px}
+.pvtabs button{padding:11px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.pvtabs button.on{background:var(--grad);color:#1a120b;border-color:transparent}
+.pvfig{margin:22px 0 0}
+.pvimg{display:block;width:100%;padding:0;border:0;border-radius:20px;overflow:hidden;background:#efeae5;cursor:zoom-in}
+.pvimg img{display:block;width:100%;height:auto;transition:opacity .35s}
+.pvimg img.out{opacity:.15}
+.pvfig figcaption{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:16px;font-size:14px;color:var(--muted)}
+.pvz{position:fixed;inset:0;z-index:300;background:rgba(5,7,10,.96);display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+.pvz.on{display:block}
+.pvz img{display:block;width:min(2200px,180vw);max-width:none;margin:60px auto;background:#efeae5;border-radius:8px}
+.pvz button{position:fixed;top:14px;right:16px;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(7,9,13,.7);color:#fff;font-size:26px;cursor:pointer}
+.pvz p{position:fixed;left:18px;top:22px;margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze-l)}
+.x3floors button.lv{font-size:11px;letter-spacing:.06em;color:var(--bronze-l)}
+.x3floors button.sep{margin-top:10px}
+@media (min-width:1021px){.x3floors{gap:3px}.x3floors button{height:26px}}
+@media (max-width:1020px){
+  #pavimentos{padding:70px 0 40px}
+  .pvtabs{flex-wrap:nowrap;overflow-x:auto;margin:26px -22px 0;padding:0 22px 4px;scrollbar-width:none}.pvtabs::-webkit-scrollbar{display:none}
+  .pvtabs button{flex:none;padding:10px 14px;font-size:10px}
+  .pvimg{border-radius:14px}
+  .pvfig figcaption{flex-direction:column;align-items:flex-start;gap:12px;font-size:13px}
+  .pvz img{width:260vw;margin:70px 0 30px}
+  .x3floors button.sep{margin-top:0;margin-left:10px}
+}
+/* ================= EXPERIÊNCIA 3D ================= */
+#exp3d{padding:120px 0 40px;background:var(--bg)}
+.x3{position:relative;max-width:1240px;margin:46px auto 0;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0b161b;isolation:isolate}
+.x3stage{position:absolute;inset:0}
+#x3c{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.x3go{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;border:0;background-size:cover;background-position:center 30%;text-align:center}
+.x3go::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,13,.25),rgba(7,9,13,.78));z-index:-1}
+.x3go .play{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#1a120b;font-weight:600;font-size:22px;box-shadow:0 20px 50px -15px rgba(196,154,114,.75);transition:transform .4s var(--ease)}
+.x3go:hover .play{transform:scale(1.07)}
+.x3go b{font-size:clamp(20px,2.2vw,30px);font-weight:400;margin-top:10px}
+.x3go small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.75;padding:0 18px}
+.x3.run .x3go{opacity:0;pointer-events:none;transition:opacity .6s}
+.x3load{position:absolute;inset:auto 0 50% 0;z-index:6;display:none;flex-direction:column;align-items:center;gap:14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze-l)}
+.x3load i{width:38px;height:38px;border-radius:50%;border:2px solid rgba(196,154,114,.25);border-top-color:var(--bronze);animation:x3s 1s linear infinite}
+@keyframes x3s{to{transform:rotate(360deg)}}
+.x3.loading .x3load{display:flex}
+.x3views,.x3floors,.x3sun,.x3card{opacity:0;pointer-events:none;transition:opacity .6s .3s}
+.x3.ready .x3views,.x3.ready .x3floors,.x3.ready .x3sun{opacity:1;pointer-events:auto}
+.x3views{position:absolute;top:18px;left:18px;z-index:4;display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(7,9,13,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1)}
+.x3views button,.x3seas button{border:0;background:transparent;color:rgba(255,255,255,.75);font:600 10.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.x3views button.on,.x3seas button.on{background:var(--grad);color:#1a120b}
+.x3floors{position:absolute;top:18px;right:18px;bottom:18px;z-index:4;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.x3floors button{width:46px;height:30px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(7,9,13,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:500 12px var(--sans);cursor:pointer;transition:background .25s,color .25s}
+.x3floors button.hl{border-color:var(--bronze);color:var(--bronze-l)}
+.x3floors button.on{background:var(--grad);color:#1a120b;border-color:transparent}
+.x3sun{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:4;width:min(560px,calc(100% - 200px));display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:10px 18px;align-items:center;padding:14px 20px 16px;border-radius:18px;background:rgba(7,9,13,.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1)}
+.x3seas{display:flex;gap:4px}
+.x3time{display:flex;align-items:baseline;gap:12px;justify-content:flex-end}
+.x3time b{font-size:22px;font-weight:400;color:#fff}
+.x3time small{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze-l)}
+#x3hr{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;outline:none;background:linear-gradient(90deg,var(--bronze) var(--p,50%),rgba(255,255,255,.18) var(--p,50%))}
+#x3hr::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#ffe2b0 0 40%,#e8a865 41%);border:3px solid #1a120b;box-shadow:0 0 0 1px var(--bronze),0 0 18px rgba(255,190,110,.7);cursor:pointer}
+#x3hr::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#e8a865;border:3px solid #1a120b;cursor:pointer}
+.x3card{position:absolute;left:18px;bottom:18px;z-index:4;width:260px;padding:22px 22px 20px;border-radius:18px;background:rgba(7,9,13,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(196,154,114,.35);display:flex;flex-direction:column;gap:6px}
+.x3card.on{opacity:1;pointer-events:auto;transition-delay:0s}
+.x3card small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze)}
+.x3card b{font-size:30px;font-weight:300;color:#fff}
+.x3card span{font-size:13px;line-height:1.5;color:var(--muted);margin-bottom:10px}
+.x3card .btn{justify-content:center}
+.x3x{position:absolute;top:10px;right:12px;border:0;background:transparent;color:rgba(255,255,255,.6);font-size:22px;cursor:pointer;padding:4px 8px}
+.x3tip{position:absolute;z-index:4;pointer-events:none;transform:translate(14px,-130%);padding:8px 12px;border-radius:10px;background:rgba(7,9,13,.85);border:1px solid rgba(196,154,114,.4);font-size:12px;color:#fff;white-space:nowrap;opacity:0;transition:opacity .2s}
+.x3tip.on{opacity:1}.x3tip b{color:var(--bronze-l)}
+.x3note{margin-top:16px;font-size:12px;color:rgba(255,255,255,.42)}
+.x3err{position:absolute;inset:0;z-index:7;display:grid;place-items:center;text-align:center;padding:30px;color:var(--muted);font-size:14px;background:#0b161b}
+@media (max-width:1020px){
+  #exp3d{padding:84px 0 30px}
+  .x3{aspect-ratio:auto;margin:30px 14px 0;border-radius:18px;overflow:visible;background:transparent}
+  .x3stage{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#0b161b}
+  .x3views{top:10px;left:10px;right:10px;justify-content:space-between;gap:2px;padding:4px}
+  .x3views button{padding:8px 7px;font-size:9px;letter-spacing:.08em}
+  .x3floors{position:static;flex-direction:row;justify-content:flex-start;overflow-x:auto;gap:6px;padding:12px 0 4px;scrollbar-width:none}
+  .x3floors::-webkit-scrollbar{display:none}
+  .x3floors button{flex:none;width:48px;height:40px}
+  .x3sun{position:static;transform:none;width:auto;margin-top:8px;padding:14px 16px}
+  .x3time b{font-size:20px}
+  .x3card{position:static;width:auto;margin-top:10px;display:none}
+  .x3card.on{display:flex}
+  .x3go .play{width:84px;height:84px;font-size:18px}
+  .x3tip{display:none}
+}
 /* ================= MELHORIAS ================= */
 #tour{padding:120px 0 70px;background:var(--bg)}
 .tourbox{max-width:1240px;margin:46px auto 0;padding:0 48px}
@@ -497,6 +585,8 @@ body.step1 .wafab,body.step2 .wafab{opacity:0;pointer-events:none;transform:tran
     <a href="#empreendimento">Empreendimento</a>
     <a href="#explorar">Edifício</a>
     <a href="#filme">Filme</a>
+    <a href="#exp3d">3D</a>
+    <a href="#pavimentos">Plantas</a>
     <a href="#tour">Tour 360°</a>
     <a href="#diferenciais">Diferenciais</a>
     <a href="#localizacao">Localização</a>
@@ -604,13 +694,46 @@ body.step1 .wafab,body.step2 .wafab{opacity:0;pointer-events:none;transform:tran
   <div class="film rv"><video id="filmeV" controls preload="metadata" playsinline poster="imagens/fachada-entardecer.jpg"></video></div>
 </section>
 
+<!-- ============ EXPERIÊNCIA 3D (modelo próprio, three.js) ============ -->
+<section id="exp3d">
+  <div class="wrap rv"><p class="eyebrow">Experiência 3D</p><h2 class="h2">Gire o prédio, escolha o andar <b>e veja o sol passar.</b></h2></div>
+  <div class="x3 rv" id="x3">
+    <div class="x3stage">
+      <canvas id="x3c" aria-label="Modelo 3D do 5ª Avenida Empresarial"></canvas>
+      <button class="x3go" id="x3go" type="button" data-img="predio-janela-hd.webp"><span class="play">3D</span><b>Iniciar experiência 3D</b><small>Arraste para girar · pince ou role para aproximar</small></button>
+      <div class="x3load" id="x3load"><i></i>Montando o prédio…</div>
+      <div class="x3views" id="x3views"><button type="button" data-v="esquina" class="on">Esquina</button><button type="button" data-v="fachada">Fachada</button><button type="button" data-v="aerea">Aérea</button><button type="button" data-v="rua">Pedestre</button><button type="button" id="x3spin">⟳ Girar</button></div>
+      <div class="x3tip" id="x3tip"></div>
+    </div>
+    <div class="x3floors" id="x3floors" aria-label="Andares"></div>
+    <div class="x3sun">
+      <div class="x3seas"><button type="button" data-s="verao" class="on">Verão</button><button type="button" data-s="inverno">Inverno</button></div>
+      <div class="x3time"><b id="x3h">17:45</b><small id="x3hl">Sol da tarde</small></div>
+      <input type="range" id="x3hr" min="5.5" max="20" step="0.25" value="17.75" aria-label="Horário do dia">
+    </div>
+    <div class="x3card" id="x3card"><button type="button" class="x3x" id="x3close" aria-label="Fechar">×</button><small id="x3ck">Andar selecionado</small><b id="x3cf">6º andar</b><span id="x3cs">20 salas de 41 a 61 m² · junções até 144 m²</span><button type="button" class="btn btn-gold btn-sm" id="x3plan">Ver planta do andar</button></div>
+  </div>
+  <p class="wrap x3note rv">Modelo 3D e entorno ilustrativos, criados para esta página. Posição do sol simulada para Maceió.</p>
+</section>
+
+<!-- ============ PLANTAS DOS PAVIMENTOS ============ -->
+<section id="pavimentos">
+  <div class="wrap">
+    <p class="eyebrow rv">Plantas</p>
+    <h2 class="h2 rv">Do subsolo às salas, <b>cada pavimento.</b></h2>
+    <div class="pvtabs rv" id="pvtabs" role="tablist" aria-label="Pavimentos"></div>
+    <figure class="pvfig rv"><button type="button" class="pvimg" id="pvopen" aria-label="Ver planta ampliada"><img id="pvimg" alt="" loading="lazy" width="2200" height="1153"></button>
+      <figcaption><span id="pvnote"></span><button type="button" class="btn btn-line btn-sm" id="pvzoom">Ver planta ampliada ↗</button></figcaption></figure>
+  </div>
+</section>
+
 <!-- ============ TOUR 360 ============ -->
 <section id="tour">
   <div class="wrap rv"><p class="eyebrow">Tour 360°</p><h2 class="h2">Entre no <b>5ª Avenida</b> e olhe em volta.</h2></div>
   <div class="tourbox rv" id="tourbox">
     <button class="tourcover" id="tourGo" type="button" data-img="lobby.jpg"><span class="play">360°</span><b>Explorar o 5ª Avenida por dentro</b><small>Clique para abrir · arraste para olhar em volta</small></button>
   </div>
-  <div class="wrap tourfoot rv"><a class="btn btn-gold btn-sm" href="https://editor.atta3d.com.br/interativo/5thavenida" target="_blank" rel="noopener" id="atta3d">Experiência 3D: o prédio no bairro ↗</a><a class="btn btn-line btn-sm" id="tourFull" target="_blank" rel="noopener">Tour 360° em tela cheia ↗</a></div>
+  <div class="wrap tourfoot rv"><a class="btn btn-line btn-sm" id="tourFull" target="_blank" rel="noopener">Tour 360° em tela cheia ↗</a></div>
 </section>
 
 <!-- ============ DIFERENCIAIS ============ -->
@@ -1108,9 +1231,45 @@ if(matchMedia("(hover: none)").matches){
   const hs=$("#explorar .intro p.s"); if(hs) hs.textContent="Toque em um andar para ver a planta. São 20 salas por andar e 5 sugestões de layout para cada uma.";
   const ps=$("#p1 p.s"); if(ps) ps.textContent="Toque em um número para escolher a sala. Salas vizinhas podem ser unidas em junções de até 144,58 m².";
 }
+/* plantas dos pavimentos (abas + zoom) */
+const PAV={
+  tipo:{nome:"Pavimento tipo",arq:"pavimento-tipo",txt:"20 salas por andar, numeradas por terminação, com a área de cada uma."},
+  T:{nome:"Térreo",arq:"terreo",txt:"Hall de acesso, 8 lojas, embarque e desembarque e paisagismo."},
+  G1:{nome:"Garagem 1",arq:"garagem-1",txt:"1º nível de estacionamento, com acesso ao hall dos elevadores."},
+  G2:{nome:"Garagem 2",arq:"garagem-2",txt:"2º nível de estacionamento, logo abaixo das salas."},
+  S1:{nome:"Subsolo 1",arq:"subsolo-1",txt:"1º subsolo de estacionamento."},
+  S2:{nome:"Subsolo 2",arq:"subsolo-2",txt:"2º subsolo de estacionamento, com casa de máquinas e reservatório."}
+};
+const pvz=document.createElement("div"); pvz.className="pvz"; pvz.setAttribute("role","dialog"); pvz.setAttribute("aria-modal","true");
+pvz.innerHTML=`<p></p><button type="button" aria-label="Fechar">×</button><img alt="">`; document.body.appendChild(pvz);
+let PVK="tipo";
+function showPav(k){ const v=PAV[k]; if(!v) return; PVK=k; const im=$("#pvimg"); im.classList.add("out");
+  const pre=new Image(); pre.onload=()=>{ im.src=pre.src; im.alt=`Planta ${v.nome} do 5ª Avenida`; im.classList.remove("out"); }; pre.src=`plantas/pavimentos/${v.arq}.webp${IMGV}`;
+  $("#pvnote").textContent=v.txt; $$("#pvtabs button").forEach(b=>{ b.classList.toggle("on",b.dataset.k===k); b.setAttribute("aria-selected",b.dataset.k===k); }); }
+function zoomPav(){ const v=PAV[PVK]; $("img",pvz).src=`plantas/pavimentos/${v.arq}.webp${IMGV}`; $("p",pvz).textContent=v.nome; pvz.classList.add("on"); document.body.style.overflow="hidden";
+  requestAnimationFrame(()=>{ pvz.scrollLeft=(pvz.scrollWidth-pvz.clientWidth)/2; }); track("planta_pavimento",{pavimento:v.nome}); }
+function closePav(){ pvz.classList.remove("on"); document.body.style.overflow=""; }
+$("#pvtabs").innerHTML=["T","G1","G2","S1","S2","tipo"].map(k=>`<button type="button" role="tab" data-k="${k}">${PAV[k].nome}</button>`).join("");
+$$("#pvtabs button").forEach(b=>b.onclick=()=>showPav(b.dataset.k));
+$("#pvopen").onclick=zoomPav; $("#pvzoom").onclick=zoomPav;
+$("button",pvz).onclick=closePav; pvz.addEventListener("click",e=>{ if(e.target===pvz) closePav(); });
+addEventListener("keydown",e=>{ if(e.key==="Escape"&&pvz.classList.contains("on")) closePav(); });
+showPav("T");
+
+/* experiência 3D: o modelo e o three.js só carregam quando o visitante pede */
+(()=>{ const box=$("#x3"); let started=false;
+  $("#x3go").onclick=async()=>{ if(started) return; started=true; box.classList.add("loading","run");
+    try{ const m=await import("./exp3d.js"+IMGV);
+      await m.start(box,{ giro:SITE.mapa.predio3d.giro,
+        openFloor:f=>{ track("3d_planta",{andar:f}); scrollTo({top:0,behavior:"smooth"}); setTimeout(()=>EX.openFloor(f),650); },
+        openPlan:k=>{ showPav(k); scrollTo({top:$("#pavimentos").getBoundingClientRect().top+scrollY-70,behavior:"smooth"}); },
+        onFloor:f=>track("3d_andar",{andar:f}) });
+      box.classList.remove("loading"); box.classList.add("ready"); track("experiencia_3d");
+    }catch(err){ console.error(err); box.classList.remove("loading"); box.insertAdjacentHTML("beforeend",`<div class="x3err">Não foi possível abrir o 3D neste aparelho.<br>Veja o tour 360° logo abaixo.</div>`); }
+  };
+})();
 /* tour 360: só carrega quando o visitante pede */
 $("#tourFull").href=SITE.tour360;
-$("#atta3d").addEventListener("click",()=>track("experiencia_3d"));
 $("#tourGo").onclick=()=>{ $("#tourbox").innerHTML=`<iframe src="${SITE.tour360}" title="Tour 360° do 5ª Avenida Empresarial" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen></iframe>`; track("tour_360"); };
 /* quem assina */
 $("#assin").innerHTML=SITE.assinaturas.map(a=>`<figure class="rv"><blockquote>${a.txt}</blockquote><figcaption><b>${a.nome}</b><small>${a.area}</small></figcaption></figure>`).join("");
