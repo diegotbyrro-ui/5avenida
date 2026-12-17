@@ -142,8 +142,8 @@ body.step1 .intro,body.step2 .intro{opacity:0;pointer-events:none;transform:tran
 .rail button.hl span,.rail button:hover span,.rail button.on span{max-width:120px}
 .rail button.on{background:var(--grad);color:#1a120b;border-color:transparent}
 body.step1 .rail,body.step2 .rail{opacity:0;pointer-events:none}
-body:not(.andar-ok) .rail button{opacity:.32;pointer-events:none}
-body:not(.andar-ok) #svHit polygon{pointer-events:none}
+body:not(.andar-ok) .rail button:not(.pv){opacity:.32;pointer-events:none}
+body:not(.andar-ok) #svHit polygon:not([data-f="G2"]):not([data-f="G1"]):not([data-f="T"]){pointer-events:none}   /* garagens e térreo: a qualquer hora */
 .lead{position:absolute;z-index:3;height:1px;transform-origin:0 50%;pointer-events:none;opacity:0;transition:opacity .25s;
   background:linear-gradient(90deg,rgba(241,223,196,.95),rgba(241,223,196,.35))}
 .lead::before{content:"";position:absolute;left:-4px;top:-4px;width:9px;height:9px;border-radius:50%;background:#f1dfc4;box-shadow:0 0 0 4px rgba(241,223,196,.22)}
@@ -420,13 +420,23 @@ footer{background:var(--bg);border-top:1px solid var(--line);overflow:hidden}
   form{grid-template-columns:1fr}.visit>*{min-width:0}
 }
 /* ================= PAVIMENTOS NA CAPA (garagens, térreo, subsolos) ================= */
-.pvrow{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 18px;border-radius:999px;
-  background:rgba(7,9,13,.62);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .5s}
-.pvrow .lbl{font-size:9.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-right:6px;white-space:nowrap}
-.pvrow button{height:32px;min-width:46px;padding:0 13px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font:600 11px var(--sans);letter-spacing:.06em;cursor:pointer;white-space:nowrap;transition:border-color .25s,color .25s}
-.pvrow button:hover{border-color:var(--bronze);color:var(--bronze-l)}
-.pvrow button.on{background:var(--grad);color:#1a120b;border-color:transparent}
-body.step1 .pvrow,body.step2 .pvrow{opacity:0;pointer-events:none}
+#svSol{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .6s}
+#solArco{opacity:.55;transition:opacity .6s}
+body.night #solArco{opacity:.22}
+#solSol{transition:opacity .6s}
+.solTx{font:600 19px Montserrat,sans-serif;fill:#fbe7c7;paint-order:stroke;stroke:rgba(5,8,14,.75);stroke-width:5px;letter-spacing:.02em}
+.solTx.k{font-size:14px;letter-spacing:.18em;fill:#e0b489}
+body.step1 #svSol,body.step2 #svSol{opacity:0}
+.solbar{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(8,11,18,.62);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);white-space:nowrap;transition:opacity .4s}
+.solbar>svg{width:16px;height:16px;color:var(--bronze-l);flex:none}
+.solbar p{margin:0;font-size:12.5px;color:rgba(255,255,255,.78)}.solbar p b{color:#fff;font-weight:600}
+.soldt{display:flex;gap:2px;padding:2px;border-radius:999px;background:rgba(255,255,255,.06)}
+.soldt button{border:0;background:none;color:rgba(255,255,255,.6);font:600 10.5px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;cursor:pointer}
+.soldt button.on{background:var(--grad);color:#1a120b}
+body.step1 .solbar,body.step2 .solbar{opacity:0;pointer-events:none}
+.rail button.pv{height:26px;font-size:11px}
+.rail button.pv span{max-width:0}
+.rail button.pv:hover span,.rail button.pv.hl span,.rail button.pv.on span{max-width:120px}
 .isobox.is-pav img{border-radius:18px;background:#efeae5;box-shadow:0 50px 90px -40px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.06);cursor:zoom-in}
 .isobox.is-pav img.out{opacity:.15}
 .pav-list{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
@@ -439,11 +449,10 @@ body.step1 .pvrow,body.step2 .pvrow{opacity:0;pointer-events:none}
 .pvz button{position:fixed;top:14px;right:16px;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(7,9,13,.7);color:#fff;font-size:26px;cursor:pointer}
 .pvz p{position:fixed;left:18px;top:22px;margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze-l)}
 @media (max-width:1020px){
-  .pvrow{position:relative;left:auto;bottom:auto;transform:none;order:1;margin:8px 14px 0;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;overflow-x:auto;scrollbar-width:none}
-  .pvrow::-webkit-scrollbar{display:none}
-  .pvrow .lbl{font-size:9px;letter-spacing:.16em;margin-right:4px}
-  .pvrow button{flex:0 0 auto;height:36px}
-  body.step1 .pvrow,body.step2 .pvrow{display:none}
+  .rail button.pv.sep{margin-left:8px}
+  .solTx{display:none}
+  .solbar{position:relative;left:auto;bottom:auto;transform:none;order:2;margin:10px 14px 0;white-space:normal;flex-wrap:wrap;border-radius:18px;padding:10px 12px}
+  .solbar p{flex:1 1 200px;font-size:12px;line-height:1.45}
   .pav-list{margin:16px 0 6px}
   .pav-list button{flex:none}
   .pvz img{width:260vw;margin:70px 0 30px}
@@ -473,35 +482,42 @@ body.step1 .pvrow,body.step2 .pvrow{opacity:0;pointer-events:none}
 .ll p b{color:#fff;font-weight:600}
 .ll .btn{flex:none}
 #simulador{padding:120px 0;background:linear-gradient(180deg,var(--bg),var(--teal-2))}
-.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;margin-top:56px;align-items:start}
-.sim>*,.rg,.rg span{min-width:0}
-.simctl{display:flex;flex-direction:column;gap:34px}
+.simg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;margin-top:44px;align-items:stretch}
+.simg>*,.rg,.rg span{min-width:0}
+.simlede{margin-top:18px;max-width:640px;font-size:16px;line-height:1.6;color:var(--muted)}
+.simctl{display:flex;flex-direction:column;gap:34px;padding:36px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.02)}
 .rg{display:flex;flex-direction:column;gap:14px}
 .rg span{display:flex;justify-content:space-between;align-items:baseline;gap:20px;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.rg output{font-size:22px;font-weight:400;letter-spacing:0;text-transform:none;color:#fff}
+.rg output{white-space:nowrap;font-size:22px;font-weight:400;letter-spacing:0;text-transform:none;color:#fff;font-variant-numeric:tabular-nums}
 .rg input{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--bronze) var(--p,50%),rgba(255,255,255,.15) var(--p,50%));outline:none}
 .rg input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--bronze-l);border:4px solid #1a120b;box-shadow:0 0 0 1px var(--bronze);cursor:pointer}
 .rg input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--bronze-l);border:4px solid #1a120b;cursor:pointer}
-.simres{display:flex;flex-direction:column;gap:30px;padding:36px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.02)}
-.simres small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.simres b{display:block;margin-top:10px;font-size:clamp(30px,3.2vw,46px);font-weight:300;line-height:1.1}
-.simres em{display:block;margin-top:10px;font-style:normal;font-size:13px;color:var(--muted)}
-.bar{display:block;margin-top:14px;height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}
-.bar span{display:block;height:100%;border-radius:8px;background:rgba(224,87,79,.75);transition:width .5s var(--ease)}
-.bar.g span{background:var(--grad)}
+.rg .esc{display:flex;justify-content:space-between;font-style:normal;font-size:11px;color:rgba(255,255,255,.38)}
+.rg .esc em{font-style:normal}
+.simres{display:flex;flex-direction:column;gap:22px;padding:30px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.02)}
+.simchart{position:relative;height:250px}
+.simchart canvas{position:absolute;inset:0;width:100%;height:100%}
+.simleg{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12px;color:var(--muted)}
+.simleg span{display:flex;align-items:center;gap:8px}.simleg i{width:18px;height:3px;border-radius:3px}
+.simk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.simk>div{padding:16px 16px 14px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
+.simk b{display:block;font-size:clamp(17px,1.55vw,23px);font-weight:400;line-height:1.2;font-variant-numeric:tabular-nums}
+.simk .loss b{color:#e39a8b}.simk .gain b{color:var(--bronze-l)}
+.simk small{display:block;margin-top:6px;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.4}
 .simres .btn{align-self:flex-start}
 .simnote{margin-top:26px;font-size:12px;line-height:1.6;color:rgba(255,255,255,.45);max-width:900px}
-.wa-sala{display:inline-block;margin-top:12px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--bronze-l);text-decoration:none;border-bottom:1px solid rgba(232,207,173,.35);padding-bottom:2px}
-.wa-sala:hover{border-color:var(--bronze-l)}
+.simctl .simnote{margin-top:auto}
 .wafab{position:fixed;right:22px;bottom:22px;z-index:120;display:flex;align-items:center;gap:10px;padding:12px 18px 12px 12px;border-radius:999px;background:var(--grad);color:#1a120b;text-decoration:none;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 18px 40px -14px rgba(0,0,0,.8),0 8px 24px -10px rgba(196,154,114,.6);transition:transform .35s var(--ease),opacity .35s}
 .wafab svg{width:26px;height:26px}
 .wafab:hover{transform:translateY(-2px)}
 body.step1 .wafab,body.step2 .wafab{opacity:0;pointer-events:none;transform:translateY(12px)}
+@media (min-width:1021px){ body:not(.rolou) .wafab{opacity:0;pointer-events:none;transform:translateY(12px)} }   /* na capa, a fileira de andares fica livre */
 @media (max-width:1020px){
   .tourbox{padding:0 14px}.tourbox iframe,.tourcover{aspect-ratio:4/5}
-  .assin,.sim{grid-template-columns:minmax(0,1fr)}.sim{gap:36px}.simres{padding:26px 22px;gap:24px}
-  .rg span{flex-direction:column;align-items:flex-start;gap:6px}.rg output{font-size:20px}
-  .simres b{font-size:26px}.simres .btn{align-self:stretch;justify-content:center;text-align:center}
+  .assin,.simg{grid-template-columns:minmax(0,1fr)}.simg{gap:36px}.simres{padding:26px 22px;gap:24px}
+  .simctl,.simres{padding:24px 20px}.simctl{gap:28px}.rg output{font-size:20px}
+  .simchart{height:210px}.simk{grid-template-columns:minmax(0,1fr)}.simk>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .simk small{margin-top:0;text-align:right}.simres .btn{align-self:stretch;justify-content:center;text-align:center}
   #tour,#assinaturas,#simulador{padding:84px 0}.assin{margin-top:36px;gap:18px}.assin figure{padding:26px 22px}
   .tourcover .play{width:84px;height:84px;font-size:16px}.tourcover small{padding:0 18px}
   .tourfoot{justify-content:stretch;flex-direction:column}.tourfoot .btn{justify-content:center}
@@ -542,6 +558,18 @@ body.step1 .wafab,body.step2 .wafab{opacity:0;pointer-events:none;transform:tran
       <div class="approach" id="approach"><div class="scene" id="scene">
         <img id="heroImg" src="imagens/hero-dia.jpg" alt="Fachada do 5ª Avenida Empresarial">
         <video id="tl" muted playsinline preload="auto" aria-hidden="true"></video>
+        <svg id="svSol" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <mask id="solM" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><image href="imagens/silhueta-ceu.png" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none"/></mask>
+            <radialGradient id="solG"><stop offset="0" stop-color="#fff4d6" stop-opacity=".95"/><stop offset=".25" stop-color="#ffd37a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+          </defs>
+          <g mask="url(#solM)">
+            <path id="solArco" d="" fill="none" stroke="#ffd9a0" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+            <g id="solSol"><circle r="120" fill="url(#solG)"/><circle r="26" fill="#fff1cf"/></g>
+          </g>
+          <g id="solPts"></g>
+          <text id="solHora" class="solTx" text-anchor="middle"></text>
+        </svg>
         <svg id="svDim" viewBox="0 0 1920 1080" preserveAspectRatio="none"><path id="dim" fill="rgba(3,6,12,.52)" fill-rule="evenodd" mask="url(#silM)" d="" style="opacity:0;transition:opacity .5s"/></svg>
         <svg id="svHL" viewBox="0 0 1920 1080" preserveAspectRatio="none"><g mask="url(#silM)">
           <polygon id="hlGlow" points="" fill="#ffb56a" opacity="0" filter="url(#glw)"/>
@@ -561,7 +589,7 @@ body.step1 .wafab,body.step2 .wafab{opacity:0;pointer-events:none;transform:tran
       <p class="s">Passe o mouse no prédio e clique em um andar para ver a planta. São 20 salas por andar e 5 sugestões de layout para cada uma. Garagens, térreo e subsolos também têm planta.</p>
       <div class="facts" id="heroFacts"></div>
       <div class="selcard" id="selcard">
-        <span class="eyebrow" style="font-size:9.5px">Andar selecionado</span>
+        <span class="eyebrow" style="font-size:9.5px" id="scK">Andar selecionado</span>
         <div class="n" id="scN" style="margin-top:12px"></div>
         <p class="d" id="scD"></p>
         <div class="row"><button class="btn btn-gold btn-sm" id="scGo">Ver planta do andar →</button><a class="btn btn-line btn-sm" href="#visita" id="scInt">Tenho interesse</a></div>
@@ -569,9 +597,13 @@ body.step1 .wafab,body.step2 .wafab{opacity:0;pointer-events:none;transform:tran
     </div>
 
     <nav class="rail" id="rail" aria-label="Andares"><span class="lbl" id="railLbl">Andares</span></nav>
-    <nav class="pvrow" id="pvrow" aria-label="Garagens, térreo e subsolos"><span class="lbl">Garagens e subsolos</span></nav>
 
     <div class="fase" id="fase" aria-live="polite"></div>
+    <div class="solbar" id="solbar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <p id="solTxt"></p>
+      <div class="soldt" role="group" aria-label="Data do caminho do sol"><button data-d="hoje" class="on">Hoje</button><button data-d="jun">21 jun</button><button data-d="dez">21 dez</button></div>
+    </div>
     <div class="tod" id="tod">
       <button data-tod="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Dia</button>
       <button data-tod="1" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 18a5 5 0 0 0-10 0"/><path d="M12 2v7M4.2 10.2l1.4 1.4M1 18h2M21 18h2M18.4 11.6l1.4-1.4M23 22H1M8 6l4-4 4 4"/></svg>Entardecer</button>
@@ -717,20 +749,30 @@ body.step1 .wafab,body.step2 .wafab{opacity:0;pointer-events:none;transform:tran
 <section id="simulador">
   <div class="wrap">
     <p class="eyebrow rv">Simulador</p>
-    <h2 class="h2 rv">Quanto o seu aluguel já custou, <b>e o que ele poderia ter construído.</b></h2>
-    <div class="sim rv">
+    <h2 class="h2 rv">Quanto o seu aluguel já custou, <b>e o que ele deixou.</b></h2>
+    <p class="simlede rv">Mova o valor que você paga hoje e veja os dois lados: o dinheiro que sai sem voltar e o patrimônio que se forma no lugar.</p>
+    <div class="simg rv">
       <div class="simctl">
-        <label class="rg"><span>Aluguel comercial que você paga hoje <output id="sAlu"></output></span><input type="range" id="rAlu" min="2000" max="30000" step="500" value="6500" aria-label="Aluguel mensal"></label>
-        <label class="rg"><span>Valor da sala que você está avaliando <output id="sVal"></output></span><input type="range" id="rVal" min="300000" max="2000000" step="10000" value="700000" aria-label="Valor da sala"></label>
-        <label class="rg"><span>Horizonte <output id="sAno"></output></span><input type="range" id="rAno" min="3" max="20" step="1" value="10" aria-label="Anos"></label>
+        <div class="rg"><span><label for="rAlu">Aluguel comercial hoje</label><output id="sAlu" for="rAlu"></output></span>
+          <input type="range" id="rAlu" min="2000" max="30000" step="250" value="6500"><i class="esc"><em>R$ 2 mil</em><em>R$ 30 mil</em></i></div>
+        <div class="rg"><span><label for="rVal">Valor do imóvel</label><output id="sVal" for="rVal"></output></span>
+          <input type="range" id="rVal" min="500000" max="2000000" step="10000" value="700000"><i class="esc"><em>R$ 500 mil</em><em>R$ 2 milhões</em></i></div>
+        <div class="rg"><span><label for="rAno">Horizonte</label><output id="sAno" for="rAno"></output></span>
+          <input type="range" id="rAno" min="3" max="20" step="1" value="10"><i class="esc"><em>3 anos</em><em>20 anos</em></i></div>
+        <p class="simnote">Informe o valor da sala que você está avaliando. A tabela do 5ª Avenida é fornecida pelo consultor no atendimento.</p>
       </div>
       <div class="simres">
-        <div><small>Pago em aluguel no período</small><b id="oAlu"></b><i class="bar"><span id="bAlu"></span></i><em>Dinheiro que sai e não volta.</em></div>
-        <div><small>Valor estimado da sua sala ao fim do período</small><b class="gold" id="oPat"></b><i class="bar g"><span id="bPat"></span></i><em id="oInv"></em></div>
+        <div class="simchart"><canvas id="simCv" role="img" aria-label="Comparativo entre aluguel acumulado e patrimônio formado ao longo do tempo"></canvas></div>
+        <div class="simleg"><span><i style="background:#c97b6b"></i>Aluguel acumulado, reajuste IGP-M 6,75% a.a.</span><span><i style="background:#e0b489"></i>Patrimônio formado, de 5,03% a 7% a.a.</span></div>
+        <div class="simk">
+          <div class="loss"><b id="oAlu"></b><small>Pago em aluguel no período</small></div>
+          <div class="gain"><b id="oPat"></b><small id="oPatL">Valor estimado em 10 anos</small></div>
+          <div><b id="oInv"></b><small>Valor investido hoje</small></div>
+        </div>
         <a class="btn btn-gold" href="#visita" id="simCta">Ver valores com um consultor</a>
       </div>
     </div>
-    <p class="simnote rv">Reajuste do aluguel pelo IGP-M, média de 6,75% a.a. nos últimos 10 anos. Valorização de empresariais entre 5,03% e 7% a.a. Estimativa ilustrativa: não é proposta comercial nem garantia de rentabilidade. A tabela do 5ª Avenida é apresentada pelo consultor.</p>
+    <p class="simnote rv">Reajuste do aluguel pelo IGP-M, média de 6,75% a.a. nos últimos 10 anos. Valorização de empresariais entre 5,03% e 7% a.a., faixa observada no ano. Estimativa ilustrativa: não é proposta comercial nem garantia de rentabilidade.</p>
   </div>
 </section>
 
@@ -795,6 +837,7 @@ const SITE = {
   nomeAndar: n => `${n}º andar`,
   localTitulo: "Na região da <b>Jatiúca</b>, perto de tudo o que move Maceió.",
   localSub: "Shoppings, restaurantes, clínicas, mercados e a orla a poucos minutos. Clique nos ícones para ver a distância e como chegar.",
+  sol: { rumoVista: 185, horizonte: 640 },   // capa: para onde a foto olha (graus a partir do norte) e a linha do horizonte na imagem (px de 1080)
   mapa: {
     chave: "",                       // chave da API do Google Maps (Maps JavaScript API + Places API (New)); teste sem editar: index.html?mapkey=SUA_CHAVE
     endereco: "Av. Gov. Osman Loureiro, 171 - Mangabeiras, Maceió - AL",   // localizado pelo Google (com e sem chave)
@@ -846,6 +889,16 @@ const SITE = {
 };
 const D = {"grupos":[{"id":"t1","nome":"Terminação 1","salas":[1],"area":"54,16 m²","juncao":false,"layouts":[{"img":"l05.webp","uso":"Agência de Publicidade"},{"img":"l06.webp","uso":"Clínica Odontológica"},{"img":"l07.webp","uso":"Clínica Médica / Psicologia"},{"img":"l08.webp","uso":"Clínica de Massoterapia"},{"img":"l09.webp","uso":"Sala de Coworking"}]},{"id":"t2","nome":"Terminações 2, 3 e 4","salas":[2,3,4],"area":"42,27 m²","juncao":false,"layouts":[{"img":"l11.webp","uso":"Consultório Médico"},{"img":"l12.webp","uso":"Escritório Corporativo"},{"img":"l13.webp","uso":"Clínica de Estética"},{"img":"l14.webp","uso":"Escritório Corporativo"},{"img":"l15.webp","uso":"Escritório de Advocacia"}]},{"id":"t5","nome":"Terminação 5","salas":[5],"area":"52,63 m²","juncao":false,"layouts":[{"img":"l17.webp","uso":"Escritório de Arquitetura"},{"img":"l18.webp","uso":"Clínica Odontológica"},{"img":"l19.webp","uso":"Escritório Imobiliário"},{"img":"l20.webp","uso":"Clínica Médica"},{"img":"l21.webp","uso":"Escritório Corporativo"}]},{"id":"j45","nome":"Junção 4 + 5","salas":[4,5],"area":"94,90 m²","juncao":true,"layouts":[{"img":"l23.webp","uso":"Agência de Investimentos"},{"img":"l24.webp","uso":"Clínica Médica Multiprofissional"},{"img":"l25.webp","uso":"Escritório de Advocacia"},{"img":"l26.webp","uso":"Clínica de Psicologia"},{"img":"l27.webp","uso":"Clínica de Estética"}]},{"id":"t6","nome":"Terminação 6","salas":[6],"area":"45,33 m²","juncao":false,"layouts":[{"img":"l29.webp","uso":"Agência de Investimentos"},{"img":"l30.webp","uso":"Escritório de Advocacia"},{"img":"l31.webp","uso":"Escritório Corporativo"},{"img":"l32.webp","uso":"Clínica Odontológica"},{"img":"l33.webp","uso":"Escritório de Arquitetura"}]},{"id":"t7","nome":"Terminação 7","salas":[7],"area":"41,00 m²","juncao":false,"layouts":[{"img":"l35.webp","uso":"Consultório Médico"},{"img":"l36.webp","uso":"Escritório Corporativo"},{"img":"l37.webp","uso":"Clínica de Estética"},{"img":"l38.webp","uso":"Escritório Corporativo"},{"img":"l39.webp","uso":"Escritório de Advocacia"}]},{"id":"t8","nome":"Terminação 8","salas":[8],"area":"54,77 m²","juncao":false,"layouts":[{"img":"l41.webp","uso":"Escritório Imobiliário"},{"img":"l42.webp","uso":"Escritório de Advocacia"},{"img":"l43.webp","uso":"Clínica Médica"},{"img":"l44.webp","uso":"Clínica de Psicologia"},{"img":"l45.webp","uso":"Escritório de Arquitetura"}]},{"id":"j78","nome":"Junção 7 + 8","salas":[7,8],"area":"95,77 m²","juncao":true,"layouts":[{"img":"l47.webp","uso":"Clínica de Saúde"},{"img":"l48.webp","uso":"Escritório Imobiliário"},{"img":"l49.webp","uso":"Clínica Médica / Psicologia"},{"img":"l50.webp","uso":"Agência de Publicidade"},{"img":"l51.webp","uso":"Escritório Corporativo"}]},{"id":"t9","nome":"Terminação 9","salas":[9],"area":"50,55 m²","juncao":false,"layouts":[{"img":"l53.webp","uso":"Sala de Coworking"},{"img":"l54.webp","uso":"Agência de Investimentos"},{"img":"l55.webp","uso":"Clínica de Estética"},{"img":"l56.webp","uso":"Clínica Médica"},{"img":"l57.webp","uso":"Clínica de Obstetrícia"}]},{"id":"t10","nome":"Terminação 10","salas":[10],"area":"61,30 m²","juncao":false,"layouts":[{"img":"l59.webp","uso":"Clínica Médica"},{"img":"l60.webp","uso":"Agência de Publicidade"},{"img":"l61.webp","uso":"Escritório de Arquitetura"},{"img":"l62.webp","uso":"Consultório Médico"},{"img":"l63.webp","uso":"Clínica Médica Multiprofissional"}]},{"id":"t11","nome":"Terminação 11","salas":[11],"area":"41,80 m²","juncao":false,"layouts":[{"img":"l65.webp","uso":"Clínica Odontológica"},{"img":"l66.webp","uso":"Escritório de Contabilidade"},{"img":"l67.webp","uso":"Agência de Marketing"},{"img":"l68.webp","uso":"Consultório Médico"},{"img":"l69.webp","uso":"Escritório Imobiliário"}]},{"id":"j1011","nome":"Junção 10 + 11","salas":[10,11],"area":"103,10 m²","juncao":true,"layouts":[{"img":"l71.webp","uso":"Escritório de Advocacia"},{"img":"l72.webp","uso":"Corretora de Seguros"},{"img":"l73.webp","uso":"Escritório Corporativo"},{"img":"l74.webp","uso":"Clínica de Estética Avançada"},{"img":"l75.webp","uso":"Consultório Médico"}]},{"id":"j101112","nome":"Junção 10 + 11 + 12","salas":[10,11,12],"area":"144,58 m²","juncao":true,"layouts":[{"img":"l77.webp","uso":"Clínica de Saúde Multiprofissional"},{"img":"l78.webp","uso":"Escritório Corporativo"},{"img":"l79.webp","uso":"Escritório Imobiliário"},{"img":"l80.webp","uso":"Consultório Médico"},{"img":"l81.webp","uso":"Clínica Odontológica"}]},{"id":"t12","nome":"Terminações 12 a 19","salas":[12,13,14,15,16,17,18,19],"area":"41,48 a 42,45 m²","juncao":false,"layouts":[{"img":"l83.webp","uso":"Clínica de Psicologia"},{"img":"l84.webp","uso":"Escritório de Engenharia"},{"img":"l85.webp","uso":"Consultório Médico"},{"img":"l86.webp","uso":"Operadora de Turismo"},{"img":"l87.webp","uso":"Escritório Corporativo"}]},{"id":"t20","nome":"Terminação 20","salas":[20],"area":"43,50 m²","juncao":false,"layouts":[{"img":"l89.webp","uso":"Sala de Coworking"},{"img":"l90.webp","uso":"Escritório de Advocacia"},{"img":"l91.webp","uso":"Clínica de Psicologia"},{"img":"l92.webp","uso":"Clínica de Saúde Multiprofissional"},{"img":"l93.webp","uso":"Agência de Investimentos"}]}],"area":{"1":"54,16","2":"42,27","3":"42,27","4":"42,27","5":"52,63","6":"45,33","7":"41,00","8":"54,77","9":"50,55","10":"61,30","11":"41,80","12":"41,48","13":"41,48","14":"42,45","15":"42,45","16":"42,45","17":"42,45","18":"42,45","19":"42,45","20":"43,50"},"laje":{"aspect":2.0085245901639346,"outline":[[0.9736,0.0216],[0.9647,0.0046],[0.9514,0.0],[0.6592,0.0026],[0.6592,0.0341],[0.6242,0.0348],[0.4639,0.0341],[0.4633,0.0039],[0.2481,0.0039],[0.2455,0.0072],[0.1714,0.0046],[0.1701,0.0079],[0.1015,0.0085],[0.0947,0.0039],[0.093,0.0085],[0.0003,0.0098],[0.001,0.4407],[0.065,0.4393],[0.0653,0.5213],[0.0196,0.522],[0.0209,0.9836],[0.0284,0.9843],[0.0291,0.981],[0.05,0.9751],[0.0917,0.9718],[0.2018,0.9928],[0.269,0.9902],[0.317,0.9764],[0.3745,0.9915],[0.414,0.9895],[0.4401,0.981],[0.4659,0.9875],[0.5367,0.9895],[0.5775,0.9823],[0.5785,0.979],[0.601,0.9718],[0.6239,0.9823],[0.6706,0.9948],[0.6709,1.0],[0.7192,1.0],[0.7196,0.9948],[0.7587,0.9849],[0.7904,0.9692],[0.8139,0.9528],[0.856,0.9141],[0.906,0.8525],[0.9321,0.8079],[0.9474,0.7744],[0.9791,0.6774],[0.9938,0.6],[0.9974,0.5705],[1.0,0.5698],[1.0,0.3272],[0.9967,0.3233],[0.9938,0.2938],[0.9892,0.2728],[0.969,0.2715],[0.97,0.2282],[0.9778,0.1069],[0.9775,0.061]]},"salas":{"1":[[0.0036,0.0073],[0.0982,0.0073],[0.0982,0.4388],[0.0036,0.4388]],"2":[[0.0982,0.0073],[0.1745,0.0073],[0.1745,0.4388],[0.0982,0.4388]],"3":[[0.1745,0.0073],[0.2518,0.0073],[0.2518,0.4388],[0.1745,0.4388]],"4":[[0.2518,0.0073],[0.3273,0.0073],[0.3273,0.4388],[0.2518,0.4388]],"5":[[0.3273,0.0073],[0.4045,0.0073],[0.4045,0.4388],[0.3273,0.4388]],"6":[[0.6609,0.0073],[0.7382,0.0073],[0.7382,0.4314],[0.6609,0.4314]],"7":[[0.7382,0.0073],[0.8155,0.0073],[0.8155,0.4314],[0.7382,0.4314]],"8":[[0.8155,0.0073],[0.9509,0.0073],[0.9545,0.2742],[0.8518,0.2742],[0.8518,0.4314],[0.8155,0.4314]],"9":[[0.8518,0.2742],[0.9636,0.2742],[0.9836,0.3748],[0.9864,0.479],[0.9836,0.5302],[0.8518,0.5302]],"20":[[0.02,0.521],[0.0982,0.521],[0.0982,0.9232],[0.02,0.9232]],"19":[[0.0982,0.521],[0.1745,0.521],[0.1745,0.9232],[0.0982,0.9232]],"18":[[0.1745,0.521],[0.2518,0.521],[0.2518,0.9232],[0.1745,0.9232]],"17":[[0.2518,0.521],[0.3291,0.521],[0.3291,0.9232],[0.2518,0.9232]],"16":[[0.3291,0.521],[0.4064,0.521],[0.4064,0.9232],[0.3291,0.9232]],"15":[[0.4064,0.521],[0.4836,0.521],[0.4836,0.9232],[0.4064,0.9232]],"14":[[0.4836,0.521],[0.5609,0.521],[0.5609,0.9232],[0.4836,0.9232]],"13":[[0.5609,0.521],[0.6364,0.521],[0.6364,0.9232],[0.5609,0.9232]],"12":[[0.6364,0.521],[0.7136,0.521],[0.7136,0.9232],[0.6364,0.9232]],"11":[[0.7136,0.521],[0.7909,0.521],[0.7909,0.9232],[0.7136,0.9232]],"10":[[0.7909,0.521],[0.8518,0.521],[0.8518,0.5302],[0.9836,0.5302],[0.9773,0.6399],[0.9564,0.7587],[0.92,0.8501],[0.8682,0.9086],[0.7909,0.9287]]}};       // grupos, áreas, polígonos 2D das salas
 const FL = {"w":1920,"h":1080,"floors":{"1":[[506.0,883.0],[508.0,883.0],[510.0,877.0],[517.0,819.0],[524.0,813.0],[606.0,816.0],[676.0,823.0],[744.0,822.0],[757.0,825.0],[774.0,839.0],[821.0,838.0],[834.0,840.0],[881.0,840.0],[887.0,842.0],[966.0,843.0],[990.0,848.0],[1015.0,848.0],[1022.0,844.0],[1042.0,844.0],[1050.0,850.0],[1054.0,858.0],[1063.0,862.0],[1078.0,862.0],[1087.0,856.0],[1139.0,858.0],[1212.0,856.0],[1223.0,857.0],[1231.0,862.0],[1327.0,861.0],[1338.0,858.0],[1345.0,849.0],[1387.0,847.0],[1400.0,843.0],[1412.0,843.0],[1418.0,845.0],[1424.0,856.0],[1428.0,859.0],[1468.0,859.0],[1466.0,854.0],[1467.0,850.0],[1470.0,848.0],[1474.0,849.0],[1474.0,843.0],[1472.0,841.0],[1474.0,839.0],[1474.0,812.0],[1469.0,811.0],[1466.0,808.0],[1467.0,804.0],[1426.0,803.0],[1420.0,794.0],[1413.0,790.0],[1399.0,790.0],[1382.0,793.0],[1347.0,793.0],[1344.0,794.0],[1338.0,801.0],[1329.0,803.0],[1249.0,804.0],[1229.0,803.0],[1223.0,799.0],[1090.0,799.0],[1086.0,800.0],[1077.0,807.0],[1065.0,807.0],[1054.0,803.0],[1048.0,793.0],[1040.0,789.0],[1024.0,789.0],[1013.0,794.0],[988.0,794.0],[958.0,790.0],[885.0,791.0],[799.0,789.0],[793.0,792.0],[773.0,792.0],[759.0,780.0],[752.0,777.0],[664.0,778.0],[655.0,776.0],[623.0,776.0],[610.0,774.0],[524.0,773.0],[519.0,776.0],[517.0,781.0],[511.0,835.0],[509.0,840.0],[506.0,842.0]],"2":[[506.0,840.0],[508.0,840.0],[510.0,835.0],[516.0,781.0],[518.0,776.0],[524.0,772.0],[610.0,773.0],[623.0,775.0],[655.0,775.0],[664.0,777.0],[752.0,776.0],[759.0,779.0],[773.0,791.0],[793.0,791.0],[799.0,788.0],[885.0,790.0],[958.0,789.0],[988.0,793.0],[1013.0,793.0],[1024.0,788.0],[1040.0,788.0],[1046.0,790.0],[1054.0,802.0],[1065.0,806.0],[1077.0,806.0],[1086.0,799.0],[1090.0,798.0],[1223.0,798.0],[1229.0,802.0],[1249.0,803.0],[1329.0,802.0],[1338.0,800.0],[1344.0,793.0],[1347.0,792.0],[1382.0,792.0],[1399.0,789.0],[1416.0,790.0],[1421.0,794.0],[1423.0,799.0],[1429.0,803.0],[1467.0,803.0],[1469.0,800.0],[1472.0,780.0],[1466.0,770.0],[1462.0,770.0],[1459.0,766.0],[1461.0,764.0],[1466.0,765.0],[1471.0,761.0],[1472.0,748.0],[1469.0,742.0],[1467.0,742.0],[1463.0,748.0],[1458.0,746.0],[1447.0,746.0],[1449.0,741.0],[1453.0,742.0],[1465.0,740.0],[1464.0,733.0],[1428.0,733.0],[1414.0,722.0],[1346.0,722.0],[1337.0,728.0],[1330.0,729.0],[1229.0,728.0],[1224.0,725.0],[1211.0,724.0],[1159.0,725.0],[1146.0,727.0],[1087.0,727.0],[1080.0,735.0],[1064.0,736.0],[1055.0,733.0],[1046.0,721.0],[1040.0,719.0],[1025.0,719.0],[1014.0,724.0],[904.0,723.0],[885.0,726.0],[799.0,726.0],[791.0,732.0],[774.0,732.0],[760.0,721.0],[753.0,718.0],[723.0,718.0],[686.0,721.0],[526.0,721.0],[520.0,723.0],[517.0,729.0],[511.0,781.0],[509.0,786.0],[506.0,788.0]],"3":[[1474.0,655.0],[1426.0,655.0],[1415.0,648.0],[1376.0,647.0],[1370.0,645.0],[1343.0,645.0],[1332.0,648.0],[1246.0,647.0],[1229.0,646.0],[1226.0,644.0],[1204.0,643.0],[1164.0,644.0],[1140.0,647.0],[1095.0,647.0],[1087.0,648.0],[1078.0,658.0],[1062.0,658.0],[1054.0,655.0],[1046.0,644.0],[1022.0,643.0],[1015.0,647.0],[1005.0,649.0],[952.0,648.0],[928.0,651.0],[893.0,651.0],[884.0,655.0],[800.0,657.0],[789.0,666.0],[772.0,665.0],[760.0,656.0],[752.0,653.0],[729.0,653.0],[686.0,658.0],[598.0,660.0],[574.0,663.0],[542.0,663.0],[523.0,665.0],[517.0,672.0],[510.0,725.0],[506.0,729.0],[506.0,786.0],[508.0,786.0],[510.0,781.0],[516.0,729.0],[520.0,722.0],[526.0,720.0],[686.0,720.0],[723.0,717.0],[753.0,717.0],[760.0,720.0],[774.0,731.0],[791.0,731.0],[799.0,725.0],[885.0,725.0],[904.0,722.0],[1014.0,723.0],[1025.0,718.0],[1040.0,718.0],[1046.0,720.0],[1055.0,732.0],[1064.0,735.0],[1080.0,734.0],[1087.0,726.0],[1146.0,726.0],[1159.0,724.0],[1211.0,723.0],[1224.0,724.0],[1229.0,727.0],[1330.0,728.0],[1337.0,727.0],[1346.0,721.0],[1414.0,721.0],[1428.0,732.0],[1464.0,732.0],[1465.0,727.0],[1461.0,724.0],[1463.0,722.0],[1474.0,723.0]],"4":[[1474.0,645.0],[1471.0,645.0],[1470.0,649.0],[1453.0,649.0],[1442.0,647.0],[1435.0,640.0],[1433.0,620.0],[1436.0,616.0],[1447.0,611.0],[1452.0,605.0],[1450.0,588.0],[1445.0,581.0],[1424.0,581.0],[1411.0,577.0],[1389.0,577.0],[1362.0,571.0],[1242.0,569.0],[1216.0,566.0],[1156.0,568.0],[1138.0,571.0],[1087.0,573.0],[1079.0,584.0],[1066.0,585.0],[1055.0,582.0],[1045.0,571.0],[1024.0,570.0],[1004.0,577.0],[960.0,577.0],[936.0,581.0],[904.0,581.0],[890.0,583.0],[884.0,588.0],[800.0,592.0],[791.0,602.0],[772.0,602.0],[755.0,592.0],[729.0,592.0],[678.0,599.0],[595.0,604.0],[571.0,608.0],[541.0,609.0],[521.0,612.0],[516.0,623.0],[510.0,669.0],[506.0,672.0],[506.0,727.0],[509.0,725.0],[511.0,716.0],[514.0,683.0],[517.0,669.0],[523.0,664.0],[542.0,662.0],[686.0,657.0],[729.0,652.0],[752.0,652.0],[760.0,655.0],[772.0,664.0],[789.0,665.0],[800.0,656.0],[884.0,654.0],[893.0,650.0],[928.0,650.0],[952.0,647.0],[1005.0,648.0],[1015.0,646.0],[1022.0,642.0],[1046.0,643.0],[1054.0,654.0],[1062.0,657.0],[1078.0,657.0],[1087.0,647.0],[1140.0,646.0],[1164.0,643.0],[1217.0,642.0],[1226.0,643.0],[1229.0,645.0],[1313.0,647.0],[1332.0,647.0],[1343.0,644.0],[1370.0,644.0],[1376.0,646.0],[1415.0,647.0],[1426.0,654.0],[1474.0,654.0]],"5":[[1447.0,528.0],[1443.0,514.0],[1434.0,505.0],[1399.0,505.0],[1383.0,502.0],[1359.0,494.0],[1345.0,492.0],[1326.0,492.0],[1298.0,489.0],[1192.0,487.0],[1088.0,495.0],[1078.0,508.0],[1057.0,507.0],[1048.0,497.0],[1044.0,495.0],[1023.0,495.0],[1016.0,499.0],[998.0,503.0],[961.0,504.0],[944.0,508.0],[892.0,511.0],[883.0,519.0],[843.0,520.0],[800.0,525.0],[790.0,537.0],[770.0,536.0],[755.0,528.0],[732.0,528.0],[680.0,537.0],[527.0,555.0],[520.0,557.0],[517.0,562.0],[511.0,607.0],[509.0,612.0],[506.0,614.0],[506.0,670.0],[509.0,669.0],[516.0,618.0],[518.0,614.0],[524.0,610.0],[571.0,607.0],[595.0,603.0],[678.0,598.0],[729.0,591.0],[755.0,591.0],[772.0,601.0],[791.0,601.0],[800.0,591.0],[884.0,587.0],[890.0,582.0],[904.0,580.0],[936.0,580.0],[960.0,576.0],[1004.0,576.0],[1024.0,569.0],[1045.0,570.0],[1055.0,581.0],[1066.0,584.0],[1079.0,583.0],[1084.0,575.0],[1091.0,571.0],[1119.0,571.0],[1156.0,567.0],[1205.0,565.0],[1242.0,568.0],[1362.0,570.0],[1389.0,576.0],[1411.0,576.0],[1424.0,580.0],[1440.0,580.0],[1440.0,578.0],[1435.0,576.0],[1430.0,570.0],[1422.0,570.0],[1417.0,566.0],[1409.0,565.0],[1409.0,530.0],[1411.0,529.0],[1414.0,535.0],[1420.0,536.0],[1428.0,548.0],[1432.0,549.0],[1445.0,540.0],[1447.0,536.0]],"6":[[1441.0,449.0],[1439.0,442.0],[1429.0,432.0],[1422.0,432.0],[1414.0,435.0],[1397.0,434.0],[1394.0,432.0],[1385.0,431.0],[1358.0,420.0],[1343.0,418.0],[1335.0,415.0],[1248.0,410.0],[1175.0,411.0],[1088.0,420.0],[1078.0,434.0],[1055.0,433.0],[1046.0,423.0],[1025.0,422.0],[1014.0,427.0],[997.0,431.0],[957.0,434.0],[944.0,438.0],[920.0,441.0],[893.0,442.0],[883.0,452.0],[845.0,453.0],[802.0,460.0],[798.0,462.0],[791.0,473.0],[768.0,473.0],[758.0,467.0],[731.0,467.0],[683.0,477.0],[520.0,503.0],[517.0,508.0],[511.0,551.0],[509.0,556.0],[506.0,558.0],[506.0,612.0],[508.0,612.0],[510.0,607.0],[516.0,562.0],[520.0,556.0],[527.0,554.0],[680.0,536.0],[732.0,527.0],[755.0,527.0],[770.0,535.0],[790.0,536.0],[800.0,524.0],[843.0,519.0],[883.0,518.0],[892.0,510.0],[944.0,507.0],[961.0,503.0],[998.0,502.0],[1016.0,498.0],[1023.0,494.0],[1044.0,494.0],[1048.0,496.0],[1057.0,506.0],[1078.0,507.0],[1088.0,494.0],[1126.0,492.0],[1170.0,487.0],[1236.0,486.0],[1253.0,488.0],[1298.0,488.0],[1326.0,491.0],[1345.0,491.0],[1359.0,493.0],[1383.0,501.0],[1399.0,504.0],[1429.0,504.0],[1425.0,497.0],[1419.0,497.0],[1409.0,493.0],[1409.0,462.0],[1410.0,461.0],[1420.0,470.0],[1424.0,476.0],[1424.0,481.0],[1429.0,482.0],[1441.0,471.0]],"7":[[1437.0,378.0],[1433.0,370.0],[1424.0,360.0],[1418.0,364.0],[1398.0,364.0],[1360.0,347.0],[1344.0,344.0],[1336.0,339.0],[1296.0,334.0],[1257.0,334.0],[1244.0,332.0],[1208.0,332.0],[1167.0,335.0],[1089.0,345.0],[1086.0,347.0],[1082.0,356.0],[1078.0,360.0],[1056.0,360.0],[1046.0,350.0],[1023.0,350.0],[1016.0,354.0],[1002.0,358.0],[955.0,364.0],[945.0,368.0],[920.0,372.0],[893.0,373.0],[883.0,385.0],[848.0,386.0],[800.0,396.0],[790.0,410.0],[766.0,410.0],[757.0,405.0],[734.0,405.0],[689.0,416.0],[521.0,449.0],[516.0,458.0],[511.0,495.0],[506.0,501.0],[506.0,556.0],[508.0,556.0],[510.0,551.0],[516.0,508.0],[518.0,504.0],[523.0,501.0],[683.0,476.0],[731.0,466.0],[758.0,466.0],[768.0,472.0],[791.0,472.0],[797.0,462.0],[802.0,459.0],[845.0,452.0],[883.0,451.0],[893.0,441.0],[920.0,440.0],[944.0,437.0],[957.0,433.0],[997.0,430.0],[1014.0,426.0],[1025.0,421.0],[1046.0,422.0],[1055.0,432.0],[1078.0,433.0],[1088.0,419.0],[1175.0,410.0],[1248.0,409.0],[1335.0,414.0],[1343.0,417.0],[1358.0,419.0],[1385.0,430.0],[1403.0,434.0],[1414.0,434.0],[1425.0,431.0],[1425.0,429.0],[1418.0,422.0],[1415.0,422.0],[1409.0,413.0],[1409.0,399.0],[1412.0,398.0],[1416.0,401.0],[1421.0,418.0],[1426.0,418.0],[1435.0,409.0],[1439.0,401.0]],"8":[[1435.0,318.0],[1432.0,305.0],[1423.0,291.0],[1417.0,295.0],[1398.0,295.0],[1361.0,275.0],[1346.0,272.0],[1336.0,264.0],[1297.0,258.0],[1261.0,258.0],[1237.0,255.0],[1220.0,255.0],[1191.0,259.0],[1155.0,261.0],[1088.0,272.0],[1081.0,285.0],[1076.0,288.0],[1057.0,288.0],[1054.0,287.0],[1047.0,279.0],[1026.0,278.0],[1002.0,287.0],[956.0,295.0],[946.0,299.0],[915.0,305.0],[893.0,306.0],[881.0,320.0],[845.0,321.0],[800.0,333.0],[793.0,345.0],[789.0,348.0],[768.0,349.0],[754.0,344.0],[734.0,345.0],[533.0,395.0],[522.0,396.0],[517.0,401.0],[510.0,443.0],[506.0,446.0],[506.0,499.0],[508.0,499.0],[510.0,495.0],[516.0,454.0],[521.0,448.0],[532.0,447.0],[589.0,434.0],[689.0,415.0],[734.0,404.0],[757.0,404.0],[766.0,409.0],[790.0,409.0],[800.0,395.0],[848.0,385.0],[883.0,384.0],[888.0,376.0],[893.0,372.0],[920.0,371.0],[945.0,367.0],[955.0,363.0],[1002.0,357.0],[1016.0,353.0],[1023.0,349.0],[1046.0,349.0],[1056.0,359.0],[1078.0,359.0],[1085.0,347.0],[1089.0,344.0],[1156.0,335.0],[1208.0,331.0],[1296.0,333.0],[1331.0,337.0],[1339.0,339.0],[1344.0,343.0],[1360.0,346.0],[1398.0,363.0],[1418.0,363.0],[1422.0,359.0],[1422.0,354.0],[1429.0,346.0],[1435.0,335.0]],"9":[[1430.0,241.0],[1423.0,230.0],[1424.0,221.0],[1422.0,221.0],[1420.0,226.0],[1416.0,229.0],[1400.0,229.0],[1389.0,221.0],[1384.0,220.0],[1376.0,214.0],[1366.0,210.0],[1362.0,206.0],[1344.0,201.0],[1339.0,194.0],[1334.0,191.0],[1298.0,185.0],[1213.0,183.0],[1153.0,189.0],[1089.0,201.0],[1085.0,205.0],[1081.0,215.0],[1077.0,218.0],[1056.0,218.0],[1047.0,210.0],[1023.0,210.0],[1004.0,218.0],[954.0,229.0],[941.0,234.0],[910.0,241.0],[894.0,241.0],[889.0,245.0],[883.0,256.0],[850.0,257.0],[816.0,266.0],[800.0,272.0],[797.0,275.0],[793.0,285.0],[786.0,289.0],[768.0,290.0],[754.0,286.0],[734.0,287.0],[537.0,343.0],[522.0,345.0],[517.0,350.0],[511.0,387.0],[506.0,393.0],[506.0,444.0],[509.0,443.0],[516.0,401.0],[522.0,395.0],[533.0,394.0],[734.0,344.0],[754.0,343.0],[768.0,348.0],[789.0,347.0],[792.0,345.0],[796.0,336.0],[800.0,332.0],[845.0,320.0],[881.0,319.0],[893.0,305.0],[915.0,304.0],[946.0,298.0],[956.0,294.0],[1002.0,286.0],[1026.0,277.0],[1047.0,278.0],[1054.0,286.0],[1057.0,287.0],[1076.0,287.0],[1080.0,285.0],[1085.0,274.0],[1092.0,270.0],[1155.0,260.0],[1191.0,258.0],[1220.0,254.0],[1237.0,254.0],[1261.0,257.0],[1297.0,257.0],[1332.0,262.0],[1338.0,264.0],[1346.0,271.0],[1361.0,274.0],[1398.0,294.0],[1417.0,294.0],[1426.0,284.0],[1431.0,273.0],[1433.0,262.0]],"10":[[1428.0,183.0],[1424.0,171.0],[1419.0,164.0],[1400.0,165.0],[1389.0,156.0],[1368.0,145.0],[1360.0,138.0],[1345.0,134.0],[1335.0,122.0],[1321.0,118.0],[1291.0,114.0],[1223.0,112.0],[1150.0,120.0],[1089.0,133.0],[1086.0,136.0],[1082.0,146.0],[1078.0,150.0],[1074.0,151.0],[1054.0,150.0],[1047.0,144.0],[1023.0,144.0],[1002.0,153.0],[983.0,157.0],[964.0,164.0],[955.0,165.0],[943.0,170.0],[908.0,179.0],[893.0,180.0],[890.0,182.0],[886.0,192.0],[881.0,196.0],[846.0,197.0],[812.0,208.0],[799.0,214.0],[793.0,227.0],[785.0,232.0],[763.0,232.0],[752.0,230.0],[735.0,231.0],[585.0,279.0],[564.0,284.0],[534.0,295.0],[520.0,297.0],[516.0,304.0],[511.0,336.0],[506.0,342.0],[506.0,391.0],[508.0,391.0],[511.0,383.0],[516.0,350.0],[522.0,344.0],[537.0,342.0],[734.0,286.0],[754.0,285.0],[768.0,289.0],[786.0,288.0],[792.0,285.0],[796.0,275.0],[800.0,271.0],[807.0,268.0],[850.0,256.0],[883.0,255.0],[888.0,245.0],[894.0,240.0],[910.0,240.0],[941.0,233.0],[954.0,228.0],[1004.0,217.0],[1023.0,209.0],[1047.0,209.0],[1056.0,217.0],[1077.0,217.0],[1080.0,215.0],[1084.0,205.0],[1089.0,200.0],[1147.0,189.0],[1213.0,182.0],[1281.0,183.0],[1321.0,187.0],[1338.0,192.0],[1344.0,200.0],[1362.0,205.0],[1382.0,218.0],[1389.0,220.0],[1397.0,227.0],[1416.0,228.0],[1428.0,212.0]],"11":[[1415.0,108.0],[1412.0,100.0],[1397.0,98.0],[1388.0,89.0],[1380.0,85.0],[1375.0,80.0],[1369.0,78.0],[1362.0,71.0],[1352.0,66.0],[1345.0,65.0],[1335.0,51.0],[1318.0,46.0],[1288.0,42.0],[1226.0,40.0],[1151.0,49.0],[1091.0,63.0],[1086.0,67.0],[1081.0,79.0],[1077.0,82.0],[1055.0,82.0],[1046.0,76.0],[1022.0,77.0],[1005.0,85.0],[985.0,90.0],[966.0,98.0],[954.0,100.0],[944.0,105.0],[929.0,108.0],[903.0,117.0],[892.0,118.0],[883.0,133.0],[851.0,134.0],[811.0,148.0],[799.0,154.0],[793.0,168.0],[784.0,174.0],[732.0,175.0],[586.0,227.0],[561.0,234.0],[543.0,242.0],[519.0,248.0],[515.0,258.0],[511.0,284.0],[509.0,288.0],[506.0,289.0],[506.0,340.0],[508.0,340.0],[510.0,336.0],[515.0,304.0],[520.0,296.0],[534.0,294.0],[564.0,283.0],[585.0,278.0],[735.0,230.0],[752.0,229.0],[763.0,231.0],[785.0,231.0],[792.0,227.0],[799.0,213.0],[812.0,207.0],[846.0,196.0],[881.0,195.0],[885.0,192.0],[889.0,182.0],[893.0,179.0],[903.0,179.0],[943.0,169.0],[955.0,164.0],[964.0,163.0],[983.0,156.0],[1002.0,152.0],[1023.0,143.0],[1047.0,143.0],[1054.0,149.0],[1074.0,150.0],[1081.0,146.0],[1085.0,136.0],[1089.0,132.0],[1150.0,119.0],[1223.0,111.0],[1291.0,113.0],[1321.0,117.0],[1335.0,121.0],[1340.0,125.0],[1345.0,133.0],[1360.0,137.0],[1368.0,144.0],[1389.0,155.0],[1396.0,162.0],[1400.0,164.0],[1416.0,164.0],[1416.0,148.0],[1414.0,148.0],[1412.0,153.0],[1409.0,151.0],[1410.0,132.0],[1413.0,136.0],[1413.0,140.0],[1415.0,140.0]]},"meta":{"1":{"c":[990.0,820.6132148181619],"tag":[1460.0,831.2335290838731]},"2":{"c":[990.0,758.5223690552301],"tag":[1458.0,767.6287952205716]},"3":{"c":[990.0,686.0641185924569],"tag":[1460.0,693.3116851276613]},"4":{"c":[990.0,612.4095596109267],"tag":[1460.0,617.65552800605]},"5":{"c":[990.0,539.4738929746736],"tag":[1433.0,542.6688747793737]},"6":{"c":[990.0,466.4272822141653],"tag":[1428.0,467.68811790374696]},"7":{"c":[990.0,394.63214472520576],"tag":[1425.0,394.4058825444971]},"8":{"c":[990.0,323.49960267850025],"tag":[1421.0,325.73612717832594]},"9":{"c":[990.0,254.3243699970081],"tag":[1419.0,259.7239707568614]},"10":{"c":[990.0,187.75952840279513],"tag":[1415.0,196.34062039558205]},"11":{"c":[990.0,121.84759304931879],"tag":[1403.0,131.6896463510626]}}};     // contornos dos andares sobre o render (1920×1080)
+const PODIO = {"G2":{"poly":[[508.0,825.1],[524.1,824.2],[540.1,823.8],[556.2,823.5],[572.3,823.5],[588.3,823.5],[604.4,823.5],[620.5,818.9],[636.5,819.6],[652.6,820.3],[668.7,821.7],[684.7,823.5],[700.8,825.3],[716.9,827.0],[732.9,828.7],[749.0,830.4],[765.1,831.9],[781.1,833.2],[797.2,834.7],[813.3,836.2],[829.3,837.8],[845.4,839.4],[861.5,840.9],[877.5,841.9],[893.6,842.6],[909.7,843.4],[925.7,843.8],[941.8,844.2],[957.9,845.6],[973.9,847.3],[990.0,848.6],[1006.1,849.7],[1022.1,850.9],[1038.2,852.1],[1054.3,853.2],[1070.3,854.3],[1086.4,855.3],[1102.5,855.9],[1118.5,856.6],[1134.6,858.0],[1150.7,859.3],[1166.7,859.6],[1182.8,859.6],[1198.9,860.0],[1214.9,860.3],[1231.0,860.6],[1247.1,860.1],[1263.1,859.3],[1279.2,858.6],[1295.3,857.7],[1311.3,856.7],[1327.4,856.6],[1343.5,856.4],[1359.5,856.2],[1375.6,855.1],[1391.7,854.5],[1407.7,853.8],[1423.8,852.9],[1439.9,851.9],[1455.9,851.9],[1472.0,852.2],[1472.0,882.5],[1455.9,882.4],[1439.9,882.7],[1423.8,883.9],[1407.7,885.0],[1391.7,886.0],[1375.6,886.7],[1359.5,888.7],[1343.5,889.1],[1327.4,889.4],[1311.3,889.6],[1295.3,890.8],[1279.2,891.8],[1263.1,892.7],[1247.1,893.6],[1231.0,894.2],[1214.9,894.0],[1198.9,893.6],[1182.8,893.2],[1166.7,893.1],[1150.7,892.7],[1134.6,891.2],[1118.5,889.6],[1102.5,888.8],[1086.4,888.0],[1070.3,886.8],[1054.3,885.4],[1038.2,884.0],[1022.1,882.5],[1006.1,881.1],[990.0,879.7],[973.9,878.1],[957.9,876.1],[941.8,874.5],[925.7,873.9],[909.7,873.2],[893.6,872.2],[877.5,871.2],[861.5,869.9],[845.4,868.0],[829.3,866.1],[813.3,864.2],[797.2,862.4],[781.1,860.7],[765.1,859.1],[749.0,857.4],[732.9,855.4],[716.9,853.4],[700.8,851.4],[684.7,849.3],[668.7,847.2],[652.6,845.6],[636.5,844.6],[620.5,843.6],[604.4,848.2],[588.3,848.0],[572.3,847.9],[556.2,847.8],[540.1,847.8],[524.1,848.2],[508.0,849.0]],"c":[990.0,864.1],"tag":[1460.0,867.1]},"G1":{"poly":[[508.0,849.0],[524.1,848.2],[540.1,847.8],[556.2,847.8],[572.3,847.9],[588.3,848.0],[604.4,848.2],[620.5,843.6],[636.5,844.6],[652.6,845.6],[668.7,847.2],[684.7,849.3],[700.8,851.4],[716.9,853.4],[732.9,855.4],[749.0,857.4],[765.1,859.1],[781.1,860.7],[797.2,862.4],[813.3,864.2],[829.3,866.1],[845.4,868.0],[861.5,869.9],[877.5,871.2],[893.6,872.2],[909.7,873.2],[925.7,873.9],[941.8,874.5],[957.9,876.1],[973.9,878.1],[990.0,879.7],[1006.1,881.1],[1022.1,882.5],[1038.2,884.0],[1054.3,885.4],[1070.3,886.8],[1086.4,888.0],[1102.5,888.8],[1118.5,889.6],[1134.6,891.2],[1150.7,892.7],[1166.7,893.1],[1182.8,893.2],[1198.9,893.6],[1214.9,894.0],[1231.0,894.2],[1247.1,893.6],[1263.1,892.7],[1279.2,891.8],[1295.3,890.8],[1311.3,889.6],[1327.4,889.4],[1343.5,889.1],[1359.5,888.7],[1375.6,886.7],[1391.7,886.0],[1407.7,885.0],[1423.8,883.9],[1439.9,882.7],[1455.9,882.4],[1472.0,882.5],[1472.0,917.5],[1455.9,917.6],[1439.9,918.2],[1423.8,919.8],[1407.7,921.2],[1391.7,922.3],[1375.6,923.3],[1359.5,926.3],[1343.5,926.8],[1327.4,927.4],[1311.3,927.5],[1295.3,929.0],[1279.2,930.2],[1263.1,931.3],[1247.1,932.4],[1231.0,933.1],[1214.9,932.9],[1198.9,932.5],[1182.8,932.0],[1166.7,931.7],[1150.7,931.2],[1134.6,929.5],[1118.5,927.7],[1102.5,926.7],[1086.4,925.8],[1070.3,924.3],[1054.3,922.7],[1038.2,920.9],[1022.1,919.1],[1006.1,917.3],[990.0,915.5],[973.9,913.6],[957.9,911.3],[941.8,909.5],[925.7,908.6],[909.7,907.6],[893.6,906.3],[877.5,904.9],[861.5,903.3],[845.4,901.2],[829.3,898.8],[813.3,896.6],[797.2,894.5],[781.1,892.4],[765.1,890.5],[749.0,888.6],[732.9,886.3],[716.9,883.9],[700.8,881.5],[684.7,879.0],[668.7,876.6],[652.6,874.7],[636.5,873.4],[620.5,872.2],[604.4,876.6],[588.3,876.4],[572.3,876.0],[556.2,875.8],[540.1,875.6],[524.1,875.8],[508.0,876.6]],"c":[990.0,897.6],"tag":[1460.0,900.0]},"T":{"poly":[[508.0,876.6],[524.1,875.8],[540.1,875.6],[556.2,875.8],[572.3,876.0],[588.3,876.4],[604.4,876.6],[620.5,872.2],[636.5,873.4],[652.6,874.7],[668.7,876.6],[684.7,879.0],[700.8,881.5],[716.9,883.9],[732.9,886.3],[749.0,888.6],[765.1,890.5],[781.1,892.4],[797.2,894.5],[813.3,896.6],[829.3,898.8],[845.4,901.2],[861.5,903.3],[877.5,904.9],[893.6,906.3],[909.7,907.6],[925.7,908.6],[941.8,909.5],[957.9,911.3],[973.9,913.6],[990.0,915.5],[1006.1,917.3],[1022.1,919.1],[1038.2,920.9],[1054.3,922.7],[1070.3,924.3],[1086.4,925.8],[1102.5,926.7],[1118.5,927.7],[1134.6,929.5],[1150.7,931.2],[1166.7,931.7],[1182.8,932.0],[1198.9,932.5],[1214.9,932.9],[1231.0,933.1],[1247.1,932.4],[1263.1,931.3],[1279.2,930.2],[1295.3,929.0],[1311.3,927.5],[1327.4,927.4],[1343.5,926.8],[1359.5,926.3],[1375.6,923.3],[1391.7,922.3],[1407.7,921.2],[1423.8,919.8],[1439.9,918.2],[1455.9,917.6],[1472.0,917.5],[1472.0,971.3],[1455.9,971.8],[1439.9,972.8],[1423.8,974.9],[1407.7,976.7],[1391.7,978.2],[1375.6,979.4],[1359.5,984.2],[1343.5,984.8],[1327.4,985.6],[1311.3,985.9],[1295.3,987.7],[1279.2,989.2],[1263.1,990.6],[1247.1,991.9],[1231.0,992.9],[1214.9,992.7],[1198.9,992.3],[1182.8,991.6],[1166.7,991.2],[1150.7,990.4],[1134.6,988.5],[1118.5,986.3],[1102.5,985.1],[1086.4,983.8],[1070.3,982.0],[1054.3,979.9],[1038.2,977.7],[1022.1,975.3],[1006.1,973.0],[990.0,970.7],[973.9,968.2],[957.9,965.5],[941.8,963.2],[925.7,961.9],[909.7,960.5],[893.6,958.8],[877.5,956.8],[861.5,954.8],[845.4,952.1],[829.3,949.1],[813.3,946.4],[797.2,943.7],[781.1,941.1],[765.1,938.9],[749.0,936.5],[732.9,933.7],[716.9,930.7],[700.8,927.8],[684.7,924.7],[668.7,921.9],[652.6,919.5],[636.5,917.8],[620.5,916.2],[604.4,920.4],[588.3,919.9],[572.3,919.3],[556.2,918.8],[540.1,918.3],[524.1,918.3],[508.0,919.0]],"c":[990.0,943.1],"tag":[1460.0,944.7]},"S1":{"poly":[],"c":[990.0,989.3],"tag":[1452.0,973.3]},"S2":{"poly":[],"c":[990.0,1011.3],"tag":[1452.0,973.3]}};   // garagens, térreo (contornos sobre o render) e subsolos (só no trilho)
+for(const [k,v] of Object.entries(PODIO)){ FL.floors[k]=v.poly; FL.meta[k]={c:v.c,tag:v.tag}; }
+const PAV={
+  G2:{nome:"Garagem 2",arq:"garagem-2",txt:"2º nível de estacionamento, logo abaixo das salas."},
+  G1:{nome:"Garagem 1",arq:"garagem-1",txt:"1º nível de estacionamento, com acesso ao hall dos elevadores."},
+  T:{nome:"Térreo",arq:"terreo",txt:"Hall de acesso, 8 lojas, embarque e desembarque e paisagismo."},
+  S1:{nome:"Subsolo 1",arq:"subsolo-1",txt:"1º subsolo de estacionamento."},
+  S2:{nome:"Subsolo 2",arq:"subsolo-2",txt:"2º subsolo de estacionamento, com casa de máquinas e reservatório."}
+};
+const PAV_ORDEM=["G2","G1","T","S1","S2"];
 const ISO = {"w":2817,"h":1761,"salas":{"1":[[0.00701,0.5129],[0.08706,0.46524],[0.18376,0.66889],[0.10371,0.71655]],"2":[[0.08706,0.46524],[0.15163,0.42679],[0.24834,0.63044],[0.18376,0.66889]],"3":[[0.15163,0.42679],[0.21705,0.38784],[0.31375,0.59149],[0.24834,0.63044]],"4":[[0.21705,0.38784],[0.28095,0.3498],[0.37765,0.55345],[0.31375,0.59149]],"5":[[0.28095,0.3498],[0.34628,0.3109],[0.44298,0.51455],[0.37765,0.55345]],"6":[[0.56326,0.18171],[0.62868,0.14277],[0.72372,0.34292],[0.65831,0.38187]],"7":[[0.62868,0.14277],[0.6941,0.10382],[0.78914,0.30397],[0.72372,0.34292]],"8":[[0.6941,0.10382],[0.80868,0.03559],[0.87154,0.15975],[0.78463,0.21149],[0.81986,0.28568],[0.78914,0.30397]],"9":[[0.78463,0.21149],[0.87924,0.15516],[0.91871,0.19256],[0.94444,0.24033],[0.95354,0.2659],[0.842,0.33231]],"20":[[0.13601,0.74708],[0.20219,0.70768],[0.29232,0.8975],[0.22614,0.93691]],"19":[[0.20219,0.70768],[0.26676,0.66924],[0.35689,0.85906],[0.29232,0.8975]],"18":[[0.26676,0.66924],[0.33217,0.63029],[0.42231,0.82011],[0.35689,0.85906]],"17":[[0.33217,0.63029],[0.39759,0.59134],[0.48773,0.78116],[0.42231,0.82011]],"16":[[0.39759,0.59134],[0.46301,0.55239],[0.55314,0.74221],[0.48773,0.78116]],"15":[[0.46301,0.55239],[0.52834,0.51349],[0.61848,0.70332],[0.55314,0.74221]],"14":[[0.52834,0.51349],[0.59376,0.47455],[0.68389,0.66437],[0.61848,0.70332]],"13":[[0.59376,0.47455],[0.65765,0.4365],[0.74779,0.62633],[0.68389,0.66437]],"12":[[0.65765,0.4365],[0.72298,0.39761],[0.81312,0.58743],[0.74779,0.62633]],"11":[[0.72298,0.39761],[0.7884,0.35866],[0.87854,0.54848],[0.81312,0.58743]],"10":[[0.7884,0.35866],[0.83994,0.32797],[0.842,0.33231],[0.95354,0.2659],[0.97279,0.32085],[0.98173,0.38745],[0.97141,0.44893],[0.94068,0.50264],[0.87977,0.55107]]}};       // contornos das salas na planta isométrica
 /* versão das imagens: mude ao trocar qualquer imagem, para o navegador e o CDN buscarem a nova */
 const IMGV = "?v=20261216";
@@ -869,15 +922,92 @@ $("#yr").textContent="© "+new Date().getFullYear()+" L&L Incorporações";
 const mobile=()=>innerWidth<=1020;
 
 /* ======================= PRIMEIRA TELA: render do filme com os 11 andares ======================= */
+/* posição real do sol (algoritmo do NOAA / Almanaque Astronômico, precisão ~0,1°) */
+const SOLCALC=(()=>{ const R=Math.PI/180, TZ=-3;   // Maceió: UTC-3, sem horário de verão
+  function pos(ms,lat,lng){ const n=ms/864e5+2440587.5-2451545;
+    const L=(280.46+.9856474*n)%360, g=((357.528+.9856003*n)%360)*R, lam=(L+1.915*Math.sin(g)+.02*Math.sin(2*g))*R, eps=(23.439-4e-7*n)*R;
+    const ra=Math.atan2(Math.cos(eps)*Math.sin(lam),Math.cos(lam)), dec=Math.asin(Math.sin(eps)*Math.sin(lam));
+    const H=((280.46061837+360.98564736629*n+lng)*R)-ra, f=lat*R;
+    const alt=Math.asin(Math.sin(f)*Math.sin(dec)+Math.cos(f)*Math.cos(dec)*Math.cos(H));
+    const az=Math.atan2(-Math.cos(dec)*Math.sin(H),Math.sin(dec)*Math.cos(f)-Math.cos(dec)*Math.cos(H)*Math.sin(f));
+    return {alt:alt/R, az:((az/R)%360+360)%360}; }
+  // minutos do dia (hora local) -> instante
+  const inst=(y,m,d,min)=>Date.UTC(y,m-1,d,0,0)+(min-TZ*60)*6e4;
+  function dia(y,m,d,lat,lng){ const P=[]; for(let t=0;t<=1440;t+=2) P.push({t,...pos(inst(y,m,d,t),lat,lng)});
+    const cruza=(a,b)=>{ let lo=a.t,hi=b.t; for(let k=0;k<12;k++){ const mid=(lo+hi)/2, v=pos(inst(y,m,d,mid),lat,lng).alt+.833; if((v>0)===(a.alt+.833>0)) lo=mid; else hi=mid; } return (lo+hi)/2; };
+    let nasce=null, poe=null;
+    for(let i=1;i<P.length;i++){ const a=P[i-1], b=P[i]; if(a.alt<-.833&&b.alt>=-.833) nasce=cruza(a,b); if(a.alt>=-.833&&b.alt<-.833) poe=cruza(a,b); }
+    let pico=P[0]; P.forEach(p=>{ if(p.alt>pico.alt) pico=p; });
+    const em=t=>({t,...pos(inst(y,m,d,t),lat,lng)});
+    return { nasce:em(nasce), poe:em(poe), pico, em }; }
+  const hora=t=>{ t=Math.round(t); return Math.floor(t/60)+"h"+String(t%60).padStart(2,"0"); };
+  const rumo=a=>["N","NNE","NE","ENE","L","ESE","SE","SSE","S","SSO","SO","OSO","O","ONO","NO","NNO"][Math.round(a/22.5)%16];
+  const hoje=()=>{ const d=new Date(Date.now()+TZ*36e5); return [d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()]; };
+  const agora=()=>{ const d=new Date(Date.now()+TZ*36e5); return d.getUTCHours()*60+d.getUTCMinutes(); };
+  return { pos, dia, hora, rumo, hoje, agora };
+})();
+/* caminho do sol desenhado sobre a foto da capa.
+   Horizontal: direção real (azimute) em relação à vista da foto, que olha para o sul (rumoVista).
+   Vertical: altura real do sol, comprimida para caber no céu da imagem. */
+const SOL=(()=>{ const C=Object.assign({rumoVista:185,horizonte:640,topo:70,meio:960,pxGrau:10.4},SITE.sol||{});
+  const lat=-9.6456056, lng=-35.7110312;                    // endereço do empreendimento (Av. Gov. Osman Loureiro, 1903)
+  const NS="http://www.w3.org/2000/svg", Y=new Date().getFullYear();
+  let dataK="hoje", D=null, modo=-1, tAtual=null, raf=0;
+  const dAz=az=>((az-C.rumoVista+540)%360)-180;
+  const xy=p=>[C.meio+dAz(p.az)*C.pxGrau, C.horizonte-(C.horizonte-C.topo)*Math.pow(Math.max(0,p.alt)/90,.85)];
+  const visivel=p=>Math.abs(dAz(p.az))<=92;
+  function calcular(){ const [y,m,d]=dataK==="hoje"?SOLCALC.hoje():(dataK==="jun"?[Y,6,21]:[Y,12,21]); D=SOLCALC.dia(y,m,d,lat,lng); D.ymd=[y,m,d]; }
+  function el(tag,at,txt){ const e=document.createElementNS(NS,tag); for(const k in at) e.setAttribute(k,at[k]); if(txt!=null) e.textContent=txt; return e; }
+  function desenhar(){
+    let d="", pen=false;
+    for(let t=D.nasce.t; t<=D.poe.t+.1; t+=6){ const p=D.em(Math.min(t,D.poe.t)); if(!visivel(p)){ pen=false; continue; }
+      const [x,y]=xy(p); d+=(pen?"L":"M")+x.toFixed(1)+" "+y.toFixed(1); pen=true; }
+    $("#solArco").setAttribute("d",d);
+    const g=$("#solPts"); g.innerHTML="";
+    const XMIN=C.rotuloMin||470, XMAX=C.rotuloMax||1740;
+    [["Nascente",D.nasce,"start",1],["Poente",D.poe,"end",-1]].forEach(([nome,p,anc,dir])=>{
+      if(!visivel(p)) return; let [x,y]=xy(p);
+      if(x>=XMIN&&x<=XMAX) g.append(el("circle",{cx:x,cy:y,r:6,fill:"#ffd9a0"}));
+      let q=p, seta="";
+      if(x<XMIN||x>XMAX){ for(let t=p.t; dir>0?t<D.poe.t:t>D.nasce.t; t+=dir*4){ const r=D.em(t), [rx]=xy(r); if(rx>=XMIN&&rx<=XMAX){ q=r; break; } }
+        [x,y]=xy(q); seta=dir>0?"← ":" →"; g.append(el("circle",{cx:x,cy:y,r:3.5,fill:"#ffd9a0"})); }
+      const ax=x+dir*16, ty=y+(seta?44:-34);
+      const lb=el("g",{"data-e":dir>0?"n":"p"}); g.append(lb);
+      lb.append(el("text",{x:ax,y:ty,"text-anchor":anc,class:"solTx k"},dir>0?seta+nome.toUpperCase():nome.toUpperCase()+seta));
+      lb.append(el("text",{x:ax,y:ty+22,"text-anchor":anc,class:"solTx"},`${SOLCALC.hora(p.t)} · ${SOLCALC.rumo(p.az)}`)); });
+    const [y,m]=D.ymd, quando=dataK==="hoje"?"hoje":(dataK==="jun"?"em 21 de junho":"em 21 de dezembro");
+    const fora=[D.nasce,D.poe].some(p=>!visivel(p))?(D.pico.az<90||D.pico.az>270?" Nesta época o sol passa pelo norte, atrás deste ponto de vista.":""):"";
+    $("#solTxt").innerHTML=`<b>Sol ${quando} em Maceió:</b> nasce às ${SOLCALC.hora(D.nasce.t)} a ${SOLCALC.rumo(D.nasce.az)} e se põe às ${SOLCALC.hora(D.poe.t)} a ${SOLCALC.rumo(D.poe.az)}.${fora}`; }
+  function posSol(t){ tAtual=t; const s=$("#solSol"), h=$("#solHora");
+    if(t==null){ s.style.opacity=0; h.textContent=""; return; }
+    const p=D.em(t); if(p.alt<-.5||!visivel(p)){ s.style.opacity=0; h.textContent=""; return; }
+    const [x,y]=xy(p); s.setAttribute("transform",`translate(${x.toFixed(1)} ${y.toFixed(1)})`); s.style.opacity=1;
+    let perto=false; [["n",D.nasce],["p",D.poe]].forEach(([k,e])=>{ const [ex,ey]=xy(e), pr=Math.hypot(ex-x,ey-y)<150; perto=perto||pr;
+      const lb=$(`#solPts g[data-e="${k}"]`); if(lb) lb.setAttribute("transform",pr?"translate(0 78)":""); });   // sol perto do horizonte: rótulo do nascente/poente desce
+    h.setAttribute("text-anchor","middle"); h.setAttribute("x",x); h.setAttribute("y",perto?y-56:y+62); h.textContent=`${SOLCALC.hora(t)} · ${Math.round(p.alt)}° de altura`; }
+  function ir(t){ cancelAnimationFrame(raf); if(t==null||tAtual==null){ posSol(t); return; }
+    const a=tAtual, t0=performance.now(), dur=1100;
+    (function st(n){ const q=Math.min(1,(n-t0)/dur), e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2; posSol(a+(t-a)*e); if(q<1) raf=requestAnimationFrame(st); })(t0); }
+  function alvo(m){ if(m===2) return null;
+    if(m===1) return D.poe.t-30;                                                           // entardecer: pouco antes do pôr do sol
+    const ag=SOLCALC.agora(); return dataK==="hoje"&&ag>D.nasce.t+20&&ag<D.poe.t-50?ag:600; }  // dia: agora (se for dia) ou 10h
+  function setModo(m){ if(m===modo) return; modo=m; ir(alvo(m)); }
+  $$("#solbar .soldt button").forEach(b=>b.onclick=()=>{ dataK=b.dataset.d; $$("#solbar .soldt button").forEach(o=>o.classList.toggle("on",o===b)); calcular(); desenhar(); tAtual=null; posSol(alvo(modo)); });
+  calcular(); desenhar();
+  return { modo:setModo, get dados(){ return D; } };
+})();
 const HERO = (()=>{
   const NF=SITE.andares, stage=$("#stage"), tip=$("#ftip"), rail=$("#rail"), scene=$("#scene"), B=document.body;
   const SC={s:1,ox:0,oy:0};
   let hov=0, sel=0, mode=0;
   for(let f=NF; f>=1; f--){ const b=document.createElement("button"); b.dataset.f=f; b.innerHTML=`<span>20 salas</span>${f}º`; rail.append(b); }
+  PAV_ORDEM.forEach((k,i)=>{ const b=document.createElement("button"); b.dataset.f=k; b.className="pv"+(i===0?" sep":""); b.innerHTML=`<span>${PAV[k].nome}</span>${k}`; rail.append(b); });
+  const K=v=>isNaN(+v)?v:+v;                                  // 1..11 = andares; G2, G1, T, S1, S2 = pavimentos
+  const nomeF=f=>typeof f==="string"?PAV[f].nome:`${f}º andar`;
   const railBtn=f=>$(`#rail button[data-f="${f}"]`);
   const toScreen=([x,y])=>[SC.ox+x*SC.s, SC.oy+y*SC.s];
   const busy=()=>B.classList.contains("step1")||B.classList.contains("step2");
-  function railUI(){ $$("#rail button").forEach(b=>{ const n=+b.dataset.f; b.classList.toggle("hl",n===hov); b.classList.toggle("on",n===sel); }); }
+  function railUI(){ $$("#rail button").forEach(b=>{ const n=K(b.dataset.f); b.classList.toggle("hl",n===hov); b.classList.toggle("on",n===sel); }); }
   function lead(){
     const L=$("#lead"), f=hov||sel;
     if(!f||mobile()||busy()){ L.classList.remove("on"); return; }
@@ -887,38 +1017,45 @@ const HERO = (()=>{
   }
   /* à noite: cada andar acende as luzes quando o mouse passa (recorte da foto noturna com as luzes acesas) */
   const luz=$("#svLuz");
-  luz.innerHTML=`<defs>${Object.entries(FL.floors).map(([f,P])=>`<clipPath id="cl${f}"><polygon points="${pts(P)}"/></clipPath>`).join("")}</defs>`+
-    Object.keys(FL.floors).map(f=>`<image data-f="${f}" href="imagens/hero-noite-luzes.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" clip-path="url(#cl${f})"/>`).join("");
+  luz.innerHTML=`<defs>${Object.entries(FL.floors).filter(([f,P])=>P.length).map(([f,P])=>`<clipPath id="cl${f}"><polygon points="${pts(P)}"/></clipPath>`).join("")}</defs>`+
+    Object.keys(FL.floors).filter(f=>FL.floors[f].length).map(f=>`<image data-f="${f}" href="imagens/hero-noite-luzes.jpg" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" clip-path="url(#cl${f})"/>`).join("");
   function paint(){
     const f=hov||sel, noite=mode===2&&(!ready||v.currentTime>=(v.duration||6)-.2);   // só acende quando o vídeo já chegou à noite
     B.classList.toggle("andar-ok",noite);                                               // os andares só são escolhidos à noite
     $("#hintTxt").textContent=noite?"Passe o mouse nos andares":"Os andares acendem à noite";
-    $$("#svLuz image").forEach(im=>{ const n=+im.dataset.f; im.classList.toggle("on",noite&&(n===hov||n===sel)); });
-    const g=noite?0:1;
+    $$("#svLuz image").forEach(im=>{ const n=K(im.dataset.f); im.classList.toggle("on",noite&&(n===hov||n===sel)); });
+    const g=noite&&typeof f!=="string"?0:1;                                          // pavimentos: contorno aceso também à noite
     ["hlGlow","hlFill","hlLine"].forEach(id=>{ if(f) $("#"+id).setAttribute("points",pts(FL.floors[f])); });
+    const gm=$("#svHL g"), pv=typeof f==="string"; if(pv) gm.removeAttribute("mask"); else gm.setAttribute("mask","url(#silM)");   // a silhueta só cobre a torre
+    $("#hlFill").setAttribute("fill",pv?"rgba(255,186,112,.30)":"url(#hlG)");
     $("#hlFill").setAttribute("opacity",f?g*(sel&&f===sel?1:.85):0); $("#hlGlow").setAttribute("opacity",f?g*.55:0); $("#hlLine").setAttribute("opacity",f?g*.9:0);
-    const dim=$("#dim"); if(sel&&!noite){ dim.setAttribute("d",`M0 0H1920V1080H0Z M${FL.floors[sel].map(p=>p.join(" ")).join(" L")}Z`); dim.style.opacity=1; } else dim.style.opacity=0;
+    const dim=$("#dim"); if(sel&&!noite&&FL.floors[sel].length){ dim.setAttribute("d",`M0 0H1920V1080H0Z M${FL.floors[sel].map(p=>p.join(" ")).join(" L")}Z`); dim.style.opacity=1; } else dim.style.opacity=0;
   }
-  function setHover(f){ if(f&&!B.classList.contains("andar-ok")) f=0; if(f!==hov){ hov=f; paint(); railUI(); lead(); } }
+  const livre=f=>typeof f==="string"||B.classList.contains("andar-ok");
+  function setHover(f){ if(f&&!livre(f)) f=0; if(f!==hov){ hov=f; paint(); railUI(); lead(); } }
   function select(f){
     sel=f; paint(); railUI(); lead();
     const c=$("#selcard"); c.classList.toggle("on",!!f);
-    if(f){ $("#scN").innerHTML=`${f}º <span class="gold">andar</span>`;
+    if(typeof f==="string"){ const v=PAV[f]; $("#scK").textContent="Pavimento selecionado";
+      $("#scN").innerHTML=v.nome.replace(/ (\d)$/,' <span class="gold">$1</span>').replace(/^Térreo$/,'<span class="gold">Térreo</span>');
+      $("#scD").textContent=v.txt; $("#scGo").textContent="Ver planta do pavimento →"; }
+    else if(f){ $("#scK").textContent="Andar selecionado"; $("#scN").innerHTML=`${f}º <span class="gold">andar</span>`;
       $("#scD").textContent="20 salas comerciais de 41 a 61 m², com 5 sugestões de layout para cada uma.";
       $("#scGo").textContent=`Ver planta do ${f}º andar →`; }
   }
-  function click(f){ if(!B.classList.contains("andar-ok")) return; if(sel===f) EX.openFloor(f); else select(f); }
+  const abrir=f=>typeof f==="string"?EX.openPav(f):EX.openFloor(f);
+  function click(f){ if(!livre(f)) return; if(sel===f) abrir(f); else select(f); }
   const showTip=(x,y,h)=>{ tip.style.left=x+"px"; tip.style.top=y+"px"; tip.innerHTML=h; tip.style.opacity=1; };
   const hideTip=()=>tip.style.opacity=0;
-  $$("#rail button").forEach(b=>{ const f=+b.dataset.f; b.onmouseenter=()=>setHover(f); b.onmouseleave=()=>setHover(0); b.onclick=()=>click(f); });
-  $("#scGo").onclick=()=>sel&&EX.openFloor(sel);
-  $("#scInt").onclick=()=>{ if(sel){ PICK=`${sel}º andar`; const p=$("#picked"); p.style.display="block"; p.innerHTML=`Interesse: <b>${sel}º andar</b>`; } };
+  $$("#rail button").forEach(b=>{ const f=K(b.dataset.f); b.onmouseenter=()=>setHover(f); b.onmouseleave=()=>setHover(0); b.onclick=()=>click(f); });
+  $("#scGo").onclick=()=>sel&&abrir(sel);
+  $("#scInt").onclick=()=>{ if(sel){ PICK=nomeF(sel); const p=$("#picked"); p.style.display="block"; p.innerHTML=`Interesse: <b>${PICK}</b>`; } };
 
   /* andares clicáveis sobre o render */
-  $("#svHit").innerHTML=Object.entries(FL.floors).map(([f,P])=>`<polygon data-f="${f}" points="${pts(P)}"/>`).join("");
-  $$("#svHit polygon").forEach(pg=>{ const f=+pg.dataset.f;
+  $("#svHit").innerHTML=Object.entries(FL.floors).filter(([f,P])=>P.length).map(([f,P])=>`<polygon data-f="${f}" points="${pts(P)}"/>`).join("");
+  $$("#svHit polygon").forEach(pg=>{ const f=K(pg.dataset.f);
     pg.addEventListener("pointerenter",()=>setHover(f));
-    pg.addEventListener("pointermove",e=>{ const st=stage.getBoundingClientRect(); showTip(e.clientX-st.left,e.clientY-st.top,`<b>${f}º andar</b> · 20 salas · ${sel===f?"clique para ver a planta":"clique para selecionar"}`); });
+    pg.addEventListener("pointermove",e=>{ const st=stage.getBoundingClientRect(); showTip(e.clientX-st.left,e.clientY-st.top,`<b>${nomeF(f)}</b>${typeof f==="string"?"":" · 20 salas"} · ${sel===f?"clique para ver a planta":"clique para selecionar"}`); });
     pg.addEventListener("pointerleave",()=>{ setHover(0); hideTip(); });
     pg.addEventListener("click",()=>click(f)); });
 
@@ -932,7 +1069,14 @@ const HERO = (()=>{
       if(1920*s<W) ox=(W-1920*s)/2; else ox=Math.min(0,Math.max(W-1920*s,ox)); Object.assign(SC,{s,ox,oy}); }
     Object.assign(scene.style,{width:1920*SC.s+"px",height:1080*SC.s+"px",left:SC.ox+"px",top:SC.oy+"px"});
   }
-  function alignRail(){ $$("#rail button[data-f]").forEach(b=>{ const c=FL.meta[b.dataset.f].c; b.style.top=(SC.oy+c[1]*SC.s-15)+"px"; }); const c=FL.meta[NF].c; $("#railLbl").style.top=(SC.oy+c[1]*SC.s-44)+"px"; }
+  function alignRail(){
+    const bs=$$("#rail button[data-f]"), st=stage.getBoundingClientRect();
+    const G=i=>bs[i].classList.contains("pv")&&bs[i-1].classList.contains("pv")?29:32;   // pavimentos: botões mais baixos
+    const yMin=$("header").getBoundingClientRect().bottom-st.top+30, yMax=stage.clientHeight-40;
+    const y=bs.map(b=>{ const k=b.dataset.f; return SC.oy+FL.meta[k].c[1]*SC.s-(b.classList.contains("pv")?13:15); });
+    for(let i=0;i<y.length;i++) y[i]=Math.max(y[i],i?y[i-1]+G(i):yMin);                 // sem sobrepor, de cima para baixo
+    for(let i=y.length-1;i>=0;i--) y[i]=Math.min(y[i],i<y.length-1?y[i+1]-G(i+1):yMax); // cabe acima do limite de baixo
+    bs.forEach((b,i)=>b.style.top=y[i]+"px"); $("#railLbl").style.top=(y[0]-29)+"px"; }
   function layout(){ lay(); if(!mobile()) alignRail(); lead(); }
   addEventListener("resize",layout);
 
@@ -950,7 +1094,7 @@ const HERO = (()=>{
       else v.pause(); };
     tick();
   }
-  const todUI=t=>$$("#tod button").forEach(b=>b.classList.toggle("on",+b.dataset.tod===t));
+  const todUI=t=>{ $$("#tod button").forEach(b=>b.classList.toggle("on",+b.dataset.tod===t)); SOL.modo(t); };
   function setMode(t,rate){ intro.stop(); mode=t; todUI(t); B.classList.toggle("night",t===2); if(t!==2){ hov=0; select(0); hideTip(); } paint(); seekTo(t,rate); }
   $$("#tod button").forEach(b=>b.onclick=()=>setMode(+b.dataset.tod));
   v.addEventListener("loadeddata",()=>{ ready=true; v.classList.add("ready"); if(typeof intro!=="undefined"&&!intro.on) v.currentTime=TT(mode); },{once:true});
@@ -989,14 +1133,6 @@ const HERO = (()=>{
 })();
 
 /* ======================= PAVIMENTOS: térreo, garagens e subsolos ======================= */
-const PAV={
-  G2:{nome:"Garagem 2",arq:"garagem-2",txt:"2º nível de estacionamento, logo abaixo das salas."},
-  G1:{nome:"Garagem 1",arq:"garagem-1",txt:"1º nível de estacionamento, com acesso ao hall dos elevadores."},
-  T:{nome:"Térreo",arq:"terreo",txt:"Hall de acesso, 8 lojas, embarque e desembarque e paisagismo."},
-  S1:{nome:"Subsolo 1",arq:"subsolo-1",txt:"1º subsolo de estacionamento."},
-  S2:{nome:"Subsolo 2",arq:"subsolo-2",txt:"2º subsolo de estacionamento, com casa de máquinas e reservatório."}
-};
-const PAV_ORDEM=["G2","G1","T","S1","S2"];
 const pvz=document.createElement("div"); pvz.className="pvz"; pvz.setAttribute("role","dialog"); pvz.setAttribute("aria-modal","true");
 pvz.innerHTML=`<p></p><button type="button" aria-label="Fechar">×</button><img alt="">`; document.body.appendChild(pvz);
 function zoomPav(k){ const v=PAV[k]; if(!v) return; $("img",pvz).src=`plantas/pavimentos/${v.arq}.webp${IMGV}`; $("p",pvz).textContent=v.nome; pvz.classList.add("on"); document.body.style.overflow="hidden";
@@ -1004,8 +1140,7 @@ function zoomPav(k){ const v=PAV[k]; if(!v) return; $("img",pvz).src=`plantas/pa
 function closePav(){ pvz.classList.remove("on"); document.body.style.overflow=""; }
 $("button",pvz).onclick=closePav; pvz.addEventListener("click",e=>{ if(e.target===pvz) closePav(); });
 addEventListener("keydown",e=>{ if(e.key==="Escape"&&pvz.classList.contains("on")) closePav(); });
-PAV_ORDEM.forEach(k=>{ const b=document.createElement("button"); b.type="button"; b.dataset.p=k; b.title=PAV[k].nome;
-  b.textContent=k==="T"?"Térreo":k; b.onclick=()=>EX.openPav(k); $("#pvrow").append(b); });
+
 
 /* ======================= PLANTAS ISOMÉTRICAS ======================= */
 const EX = (()=>{
@@ -1116,7 +1251,6 @@ const EX = (()=>{
     $("#p3Nome").innerHTML=`${v.nome.replace(/ (\d)$/,' <span class="gold">$1</span>').replace(/^(Térreo)$/,'<span class="gold">$1</span>')}`;
     $("#p3D").textContent=v.txt;
     $$("#pavList button").forEach(b=>b.classList.toggle("on",b.dataset.p===k));
-    $$("#pvrow button").forEach(b=>b.classList.toggle("on",b.dataset.p===k));
     go(3); track("planta_pavimento",{pavimento:v.nome}); }
   $("#pavList").innerHTML=PAV_ORDEM.map(k=>`<button type="button" data-p="${k}">${PAV[k].nome}</button>`).join("");
   $$("#pavList button").forEach(b=>b.onclick=()=>openPav(b.dataset.p));
@@ -1125,7 +1259,6 @@ const EX = (()=>{
     resetZoom();
     const pav=s===3;
     document.body.classList.remove("step0","step1","step2","steppav"); document.body.classList.add("step"+(pav?1:s)); if(pav) document.body.classList.add("steppav");
-    if(!pav) $$("#pvrow button").forEach(b=>b.classList.remove("on"));
     $$("#isoarea .view").forEach(v=>v.classList.toggle("on",v.id==="v"+s));
     $$(".pv").forEach(v=>v.classList.toggle("on",v.id==="p"+s));
     $("#cbAndar").dataset.step=pav?3:1;
@@ -1181,6 +1314,7 @@ function track(ev,info){ try{ if(window.gtag) gtag("event",ev,info||{}); if(wind
 /* botão flutuante e WhatsApp da sala */
 $("#wafab").href=waLink("Olá! Vim pelo site do 5ª Avenida Empresarial e quero falar com um consultor.");
 $("#wafab").addEventListener("click",()=>track("contact",{origem:"botao_flutuante"}));
+{ const rolou=()=>document.body.classList.toggle("rolou",scrollY>innerHeight*.45); addEventListener("scroll",rolou,{passive:true}); rolou(); }
 $("#waSala").onclick=()=>{ $("#waSala").href=waLink(`Olá! Quero consultar a disponibilidade no 5ª Avenida: ${PICK}.`); track("contact",{origem:"sala",unidade:PICK}); };
 /* textos para quem usa o toque (celular e tablet) */
 if(matchMedia("(hover: none)").matches){
@@ -1192,18 +1326,42 @@ $("#tourFull").href=SITE.tour360;
 $("#tourGo").onclick=()=>{ $("#tourbox").innerHTML=`<iframe src="${SITE.tour360}" title="Tour 360° do 5ª Avenida Empresarial" allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen></iframe>`; track("tour_360"); };
 /* quem assina */
 $("#assin").innerHTML=SITE.assinaturas.map(a=>`<figure class="rv"><blockquote>${a.txt}</blockquote><figcaption><b>${a.nome}</b><small>${a.area}</small></figcaption></figure>`).join("");
-/* simulador aluguel x patrimônio */
+/* simulador aluguel x patrimônio (mesma conta e faixas da LP oficial) */
 (()=>{ const IGPM=.0675, V1=.0503, V2=.07;
   const brl=v=>v>=1e6?"R$ "+(v/1e6).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+" mi":"R$ "+Math.round(v/1e3).toLocaleString("pt-BR")+" mil";
-  const ra=$("#rAlu"), rv=$("#rVal"), rn=$("#rAno");
-  function calc(){ const al=+ra.value, val=+rv.value, n=+rn.value;
-    const pago=al*12*((Math.pow(1+IGPM,n)-1)/IGPM), p1=val*Math.pow(1+V1,n), p2=val*Math.pow(1+V2,n);
-    $("#sAlu").textContent="R$ "+al.toLocaleString("pt-BR")+"/mês"; $("#sVal").textContent=brl(val); $("#sAno").textContent=n+" anos";
-    $("#oAlu").textContent=brl(pago); $("#oPat").textContent=brl(p1)+" a "+brl(p2); $("#oInv").textContent="Sala comprada hoje por "+brl(val)+".";
-    const mx=Math.max(pago,p2); $("#bAlu").style.width=(pago/mx*100)+"%"; $("#bPat").style.width=(p2/mx*100)+"%";
+  const ra=$("#rAlu"), rv=$("#rVal"), rn=$("#rAno"), cv=$("#simCv"), ctx=cv.getContext("2d");
+  let mexeu=false, anim=0;
+  function serie(){ const al=+ra.value, n=+rn.value, val=+rv.value, ac=[0], lo=[val], hi=[val]; let acc=0, m=al;
+    for(let y=1;y<=n;y++){ acc+=m*12; m*=1+IGPM; ac.push(acc); lo.push(val*Math.pow(1+V1,y)); hi.push(val*Math.pow(1+V2,y)); }
+    return {ac,lo,hi,n,val}; }
+  function draw(p){ const {ac,lo,hi,n}=serie(), dpr=Math.min(devicePixelRatio||1,2), W=cv.clientWidth, H=cv.clientHeight; if(!W) return;
+    cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    const pl=10, pr=18, pt=14, pb=26, iw=W-pl-pr, ih=H-pt-pb, mx=Math.max(...ac,...hi)*1.06, X=i=>pl+i/n*iw, Y=v=>pt+ih-v/mx*ih;
+    ctx.lineWidth=1; ctx.font='10px Montserrat, sans-serif';
+    for(let g=0;g<=4;g++){ const y=pt+ih/4*g; ctx.strokeStyle="rgba(255,255,255,.08)"; ctx.beginPath(); ctx.moveTo(pl,y); ctx.lineTo(W-pr,y); ctx.stroke();
+      if(g<4){ ctx.fillStyle="rgba(255,255,255,.32)"; ctx.textAlign="left"; ctx.fillText(brl(mx*(1-g/4)),pl+3,y-5); } }
+    ctx.fillStyle="rgba(255,255,255,.36)"; ctx.textAlign="center"; const st=n>12?4:(n>6?2:1);
+    for(let i=0;i<=n;i+=st) ctx.fillText(i?i+"a":"hoje",X(i),H-8);
+    const k=Math.max(1,Math.round(n*p));
+    ctx.beginPath(); ctx.moveTo(X(0),Y(hi[0])); for(let i=1;i<=k;i++) ctx.lineTo(X(i),Y(hi[i])); for(let i=k;i>=0;i--) ctx.lineTo(X(i),Y(lo[i])); ctx.closePath();
+    ctx.fillStyle="rgba(224,180,137,.16)"; ctx.fill();
+    const line=(a,c,f)=>{ ctx.beginPath(); ctx.moveTo(X(0),Y(a[0])); for(let i=1;i<=k;i++) ctx.lineTo(X(i),Y(a[i]));
+      if(f){ ctx.save(); ctx.lineTo(X(k),pt+ih); ctx.lineTo(X(0),pt+ih); ctx.closePath(); const gr=ctx.createLinearGradient(0,pt,0,pt+ih); gr.addColorStop(0,f); gr.addColorStop(1,"rgba(0,0,0,0)"); ctx.fillStyle=gr; ctx.fill(); ctx.restore();
+        ctx.beginPath(); ctx.moveTo(X(0),Y(a[0])); for(let i=1;i<=k;i++) ctx.lineTo(X(i),Y(a[i])); }
+      ctx.strokeStyle=c; ctx.lineWidth=2; ctx.lineJoin=ctx.lineCap="round"; ctx.stroke(); ctx.beginPath(); ctx.arc(X(k),Y(a[k]),3.5,0,Math.PI*2); ctx.fillStyle=c; ctx.fill(); };
+    line(ac,"#c97b6b","rgba(201,123,107,.16)"); line(lo,"rgba(224,180,137,.55)"); line(hi,"#e0b489"); }
+  function out(){ const {ac,lo,hi,n,val}=serie();
+    $("#sAlu").textContent="R$ "+(+ra.value).toLocaleString("pt-BR"); $("#sVal").textContent=brl(val); $("#sAno").textContent=n+" anos";
+    $("#oAlu").textContent=brl(ac[n]); $("#oPat").textContent=brl(lo[n])+" a "+brl(hi[n]); $("#oPatL").textContent=`Valor estimado em ${n} anos`; $("#oInv").textContent=brl(val);
     [ra,rv,rn].forEach(r=>r.style.setProperty("--p",((r.value-r.min)/(r.max-r.min)*100)+"%")); }
-  [ra,rv,rn].forEach(r=>r.addEventListener("input",calc)); calc();
-  $("#simCta").addEventListener("click",()=>{ const r=$('input[value="Investir"]'); if(r) r.checked=true; track("simulador_cta"); });
+  function update(a){ out(); cancelAnimationFrame(anim);
+    if(a&&!matchMedia("(prefers-reduced-motion: reduce)").matches){ const t0=performance.now(); (function st(t){ const q=Math.min(1,(t-t0)/900); draw(1-Math.pow(1-q,3)); if(q<1) anim=requestAnimationFrame(st); })(t0); } else draw(1); }
+  [ra,rv,rn].forEach(r=>r.addEventListener("input",()=>{ mexeu=true; update(false); }));
+  addEventListener("resize",()=>draw(1),{passive:true});
+  update(false);
+  new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ o.disconnect(); update(true); } }),{threshold:.3}).observe(cv);
+  $("#simCta").addEventListener("click",()=>{ const r=$('input[value="Investir"]'); if(r) r.checked=true;
+    track("simulador_cta",mexeu?{aluguel:+ra.value,valor:+rv.value,anos:+rn.value}:{}); });
 })();
 
 /* ======================= ROLAGEM ======================= */
