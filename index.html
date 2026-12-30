@@ -617,7 +617,7 @@ body.step1 .wafab,body.step2 .wafab{opacity:0;pointer-events:none;transform:tran
         <svg id="svSol" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <!-- céu visível: tapa o prédio, as torres e a garagem à esquerda e os morros à direita -->
-            <mask id="solM" maskUnits="userSpaceOnUse" x="0" y="-150" width="1920" height="1230"><image href="imagens/silhueta-ceu.png" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none"/><path fill="#fff" d="M0-150H1920V1H0ZM1028 0H1080V48L1028 58Z"/><path fill="#000" d="M0 460L247 416V277H350V272H465V385L475 262L510 242V1080H0ZM1460 640L1530 612L1640 638L1920 650V1080H1460Z"/></mask>
+            <mask id="solM" maskUnits="userSpaceOnUse" x="-900" y="-200" width="3720" height="1300"><image href="imagens/silhueta-ceu.png" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none"/><path fill="#fff" d="M-900-200H2820V1H-900ZM-900 0H1V1100H-900ZM1919 0H2820V1100H1919ZM1028 0H1080V48L1028 58Z"/><path fill="#000" d="M-900 470L0 460L247 416V277H350V272H465V385L475 262L510 242V1080H-900ZM1460 640L1530 612L1640 638L1920 650H2820V1080H1460Z"/></mask>
             <radialGradient id="solH"><stop offset="0" stop-color="#fff1c9" stop-opacity=".9"/><stop offset=".3" stop-color="#ffd37a" stop-opacity=".42"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
           </defs>
           <g class="sol-g" data-sol><circle r="150" fill="url(#solH)" opacity=".4"/></g>
@@ -1036,9 +1036,16 @@ const SOL=(()=>{ const lat=-9.6456056, lng=-35.7110312;                    // en
   box.setAttribute("aria-label",`Rosa dos ventos do edifício. Fachada principal ao sul e ponta curva a leste. Hoje o sol nasce às ${SOLCALC.hora(D.nasce.t)}, a leste, e se põe às ${SOLCALC.hora(D.poe.t)}, a oeste.`);
   /* sol sobre a foto: horário real, trajeto estilizado para caber no céu da imagem (à direita o leste, à esquerda o oeste) */
   const DIA=D.poe.t-D.nasce.t, solG=$$("#svSol [data-sol]"); let desce=0;
-  function naFoto(){ const cel=innerWidth<=1020, X=cel?[1500,1500,448,444]:[1600,1600,402,400], Y=[660,-230,-28,310];
-    const u=tAtual==null?1:Math.max(0,Math.min(1,(tAtual-D.nasce.t)/DIA)), c=1-u, k=[c*c*c,3*c*c*u,3*c*u*u,u*u*u], z=A=>A.reduce((a,v,i)=>a+v*k[i],0);
-    solG.forEach(g=>{ g.setAttribute("transform",`translate(${f1(z(X))} ${f1(z(Y)+desce*190)}) scale(${cel?1.5:1})`); g.style.opacity=tAtual==null?0:1-desce*.6; }); }
+  /* computador: arco aberto, de uma ponta à outra da tela (parábola). Celular: arco curto, pelo pouco céu que aparece. */
+  let V=null;
+  function ajusta(SC){ const st=$("#stage"), W=st.clientWidth, H=st.clientHeight, topo=78, q=(1-2*.88)**2;
+    const tit=$("#intro .eyebrow").getBoundingClientRect().top-st.getBoundingClientRect().top;
+    const dir=.415*H, esq=Math.min(dir,topo+(tit-36-topo)/q);                               // no entardecer o sol para acima do título
+    V={W,SC,topo,dir,esq}; naFoto(); }
+  function naFoto(){ if(!V) return; const cel=innerWidth<=1020, u=tAtual==null?1:Math.max(0,Math.min(1,(tAtual-D.nasce.t)/DIA)); let x,y;
+    if(cel){ const c=1-u, k=[c*c*c,3*c*c*u,3*c*u*u,u*u*u], z=A=>A.reduce((a,v,i)=>a+v*k[i],0); x=z([1500,1500,448,444]); y=z([660,-230,-28,310]); }
+    else { const m=1-2*u; x=(V.W*(.5+.485*m)-V.SC.ox)/V.SC.s; y=(V.topo+((m>0?V.dir:V.esq)-V.topo)*m*m-V.SC.oy)/V.SC.s; }
+    solG.forEach(g=>{ g.setAttribute("transform",`translate(${f1(x)} ${f1(y+desce*190)}) scale(${cel?1.5:1})`); g.style.opacity=tAtual==null?0:1-desce*(cel?.6:1); }); }
   function posSol(t){ tAtual=t; naFoto(); const s=$("#rzSol"), a=$("#rzAg");
     if(t==null){ s.style.opacity=0; a.textContent="Noite: o sol já se pôs a oeste"; return; }
     const p=D.em(t), [x,y]=xy(p); s.setAttribute("transform",`translate(${f1(x)} ${f1(y)})`); s.style.opacity=1;
@@ -1053,13 +1060,13 @@ const SOL=(()=>{ const lat=-9.6456056, lng=-35.7110312;                    // en
     const a=tAtual; anima(dur,e=>posSol(a+(t-a)*e)); }
   function alvo(m){ if(m===2) return null;
     if(m===1) return D.poe.t-90;                                                           // entardecer: o sol descendo a oeste, ainda acima das torres e do título
-    const ag=SOLCALC.agora(); return ag>D.nasce.t+20&&ag<D.poe.t-90?ag:720; }              // dia: agora (se for dia) ou meio-dia
+    const ag=SOLCALC.agora(), q=(ag-D.nasce.t)/DIA; return (q>.06&&q<.27)||(q>.58&&q<.86)?ag:780; }   // dia: agora, se o sol estiver visível na foto; senão 13h (perto do meio-dia ele fica atrás do topo do prédio)
   function setModo(m){ if(m===modo) return; modo=m;
     if(m===0&&!parado()){ cancelAnimationFrame(raf); desce=0; posSol(D.nasce.t); }         // dia: o sol nasce no leste e passa por cima do prédio
     ir(alvo(m), m===0?2600:1500); }
   function filme(q){ modo="filme"; cancelAnimationFrame(raf); desce=Math.max(0,Math.min(1,(q-1)/.35));   // abertura: o sol acompanha o vídeo, do nascer ao pôr
     posSol(q>=1.35?null:D.nasce.t+DIA*Math.max(0,Math.min(1,q))); }
-  return { modo:setModo, filme, ajusta:naFoto, get dados(){ return D; } };
+  return { modo:setModo, filme, ajusta, get dados(){ return D; } };
 })();
 const HERO = (()=>{
   const NF=SITE.andares, stage=$("#stage"), tip=$("#ftip"), rail=$("#rail"), scene=$("#scene"), B=document.body;
@@ -1134,7 +1141,7 @@ const HERO = (()=>{
       let s=Math.min(Math.max(H/1080,W/1920),(H-64)/990,(freeR-freeL)/1010); const oy=H-1000*s; let ox=(freeL+freeR)/2-975*s;
       if(1920*s<W) ox=(W-1920*s)/2; else ox=Math.min(0,Math.max(W-1920*s,ox)); Object.assign(SC,{s,ox,oy}); }
     Object.assign(scene.style,{width:1920*SC.s+"px",height:1080*SC.s+"px",left:SC.ox+"px",top:SC.oy+"px"});
-    Object.assign($("#svSol").style,{width:1920*SC.s+"px",height:1080*SC.s+"px",left:SC.ox+"px",top:SC.oy+"px"}); SOL.ajusta();
+    Object.assign($("#svSol").style,{width:1920*SC.s+"px",height:1080*SC.s+"px",left:SC.ox+"px",top:SC.oy+"px"}); SOL.ajusta(SC);
   }
   // a coluna de andares é posicionada só pelo CSS (centralizada); a linha dourada liga o andar da foto ao botão
   function layout(){ lay(); lead(); }
