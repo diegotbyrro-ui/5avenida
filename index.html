@@ -452,14 +452,19 @@ footer{background:var(--bg);border-top:1px solid var(--line);overflow:hidden}
 }
 /* ================= PAVIMENTOS NA CAPA (garagens, térreo, subsolos) ================= */
 /* rosa dos ventos da capa: prédio visto de cima, norte do book e caminho real do sol */
-.rosa{position:absolute;right:124px;top:104px;z-index:3;width:184px;padding:12px 14px 14px;border-radius:20px;background:rgba(8,11,16,.58);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:none;transition:opacity .5s}
+.rosa{position:absolute;right:124px;bottom:92px;z-index:3;width:184px;padding:12px 14px 14px;border-radius:20px;background:rgba(8,11,16,.58);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);pointer-events:none;transition:opacity .5s}
 .rosa>svg{display:block;width:100%;height:auto;overflow:visible}
 .rosa .rz-ag{min-height:30px;display:flex;align-items:center;justify-content:center;margin:6px 0 9px;font-size:11px;line-height:1.35;text-align:center;color:#fbe7c7;font-weight:600}
 .rosa dl{display:grid;grid-template-columns:1fr auto;gap:5px 8px;padding-top:9px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
 .rosa dd{color:#fff;font-weight:600;text-align:right}
 .rosa .rz-f{margin-top:9px;font-size:10.5px;line-height:1.4;color:var(--muted)}
+@media (min-width:1021px) and (max-height:760px){.rosa .rz-f{display:none}}
 @media (min-width:1021px) and (max-width:1240px){.rosa{width:132px;right:112px;padding:10px}.rosa dl,.rosa .rz-f{display:none}.rosa .rz-ag{margin-bottom:0}}
 .rz-sol{transition:opacity .5s}
+/* sol na capa: nasce à direita (leste), passa por cima do prédio e se põe à esquerda (oeste) */
+#svSol{position:absolute;z-index:3;overflow:visible;pointer-events:none;transition:opacity .5s}
+.sol-g{opacity:0;mix-blend-mode:screen;transition:opacity .45s}
+body.step1 #svSol,body.step2 #svSol{opacity:0}
 body.step1 .rosa,body.step2 .rosa{opacity:0;visibility:hidden}
 /* rosa dos ventos deitada no chão da planta isométrica */
 .isobox svg.rosa-iso{inset:auto;left:81%;top:70%;width:15%;height:auto;pointer-events:none}
@@ -480,7 +485,7 @@ body.step1 .rosa,body.step2 .rosa{opacity:0;visibility:hidden}
 .pvz p{position:fixed;left:18px;top:22px;margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze-l)}
 @media (max-width:1020px){
   .rail button.pv.sep{margin-left:8px}
-  .rosa{position:relative;right:auto;top:auto;order:3;width:auto;margin:22px 18px 0;display:grid;grid-template-columns:132px 1fr;column-gap:18px;align-items:center;padding:14px 16px}
+  .rosa{position:relative;right:auto;bottom:auto;order:3;width:auto;margin:22px 18px 0;display:grid;grid-template-columns:132px 1fr;column-gap:18px;align-items:center;padding:14px 16px}
   .rosa>svg{grid-row:1/4}.rosa .rz-ag{min-height:0;margin:0 0 8px;justify-content:flex-start;font-size:12.5px}.rosa dl{font-size:12.5px}.rosa .rz-f{font-size:12px}
   body.step1 .rosa,body.step2 .rosa{display:none}
   .isobox svg.rosa-iso{width:19%;left:79%}
@@ -608,7 +613,16 @@ body.step1 .wafab,body.step2 .wafab{opacity:0;pointer-events:none;transform:tran
         </g></svg>
         <svg id="svLuz" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true"></svg>
         <svg id="svHit" viewBox="0 0 1920 1080" preserveAspectRatio="none"></svg>
-      </div></div>
+      </div>
+        <svg id="svSol" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <!-- céu visível: tapa o prédio, as torres e a garagem à esquerda e os morros à direita -->
+            <mask id="solM" maskUnits="userSpaceOnUse" x="0" y="-150" width="1920" height="1230"><image href="imagens/silhueta-ceu.png" x="0" y="0" width="1920" height="1080" preserveAspectRatio="none"/><path fill="#fff" d="M0-150H1920V1H0ZM1028 0H1080V48L1028 58Z"/><path fill="#000" d="M0 460L247 416V277H350V272H465V385L475 262L510 242V1080H0ZM1460 640L1530 612L1640 638L1920 650V1080H1460Z"/></mask>
+            <radialGradient id="solH"><stop offset="0" stop-color="#fff1c9" stop-opacity=".9"/><stop offset=".3" stop-color="#ffd37a" stop-opacity=".42"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+          </defs>
+          <g class="sol-g" data-sol><circle r="150" fill="url(#solH)" opacity=".4"/></g>
+          <g mask="url(#solM)"><g class="sol-g" data-sol><circle r="85" fill="url(#solH)"/><circle r="22" fill="#fff6dc"/></g></g>
+        </svg></div>
       <div class="lead" id="lead"></div>
       <div class="ftip" id="ftip"></div>
     </div>
@@ -1016,26 +1030,36 @@ const SOL=(()=>{ const lat=-9.6456056, lng=-35.7110312;                    // en
   const box=$("#rosa"), [y,m,d]=SOLCALC.hoje(), D=SOLCALC.dia(y,m,d,lat,lng), R=ROSA.R;
   let modo=null, tAtual=null, raf=0;
   const xy=p=>ROSA.pol(p.az,R*(90-Math.max(0,p.alt))/90), f1=v=>v.toFixed(1);
-  let arco=""; for(let t=D.nasce.t;t<D.poe.t;t+=6) arco+=(arco?"L":"M")+xy(D.em(t)).map(f1).join(" "); arco+="L"+xy(D.poe).map(f1).join(" ");
   const ponta=p=>{ const [x,y]=xy(p); return `<circle cx="${f1(x)}" cy="${f1(y)}" r="3.6" fill="#ffd9a0"/>`; };
-  box.innerHTML=`<svg viewBox="-96 -94 192 190" aria-hidden="true"><defs><radialGradient id="solG"><stop offset="0" stop-color="#fff4d6" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd37a" stop-opacity=".5"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>${ROSA.base(true)}${ROSA.predio}<path d="${arco}" fill="none" stroke="#ffd37a" stroke-width="1.8" stroke-dasharray="1 4.5" stroke-linecap="round"/>${ponta(D.nasce)}${ponta(D.poe)}<g class="rz-sol" id="rzSol"><circle r="17" fill="url(#solG)"/><circle r="5.5" fill="#fff1cf"/></g></svg>`+
+  box.innerHTML=`<svg viewBox="-96 -94 192 190" aria-hidden="true"><defs><radialGradient id="solG"><stop offset="0" stop-color="#fff4d6" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd37a" stop-opacity=".5"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>${ROSA.base(true)}${ROSA.predio}${ponta(D.nasce)}${ponta(D.poe)}<g class="rz-sol" id="rzSol"><circle r="17" fill="url(#solG)"/><circle r="5.5" fill="#fff1cf"/></g></svg>`+
     `<p class="rz-ag" id="rzAg"></p><dl><dt>Nascente · leste</dt><dd>${SOLCALC.hora(D.nasce.t)}</dd><dt>Poente · oeste</dt><dd>${SOLCALC.hora(D.poe.t)}</dd></dl><p class="rz-f">Fachada principal ao sul, ponta curva a leste.</p>`;
   box.setAttribute("aria-label",`Rosa dos ventos do edifício. Fachada principal ao sul e ponta curva a leste. Hoje o sol nasce às ${SOLCALC.hora(D.nasce.t)}, a leste, e se põe às ${SOLCALC.hora(D.poe.t)}, a oeste.`);
-  function posSol(t){ tAtual=t; const s=$("#rzSol"), a=$("#rzAg");
+  /* sol sobre a foto: horário real, trajeto estilizado para caber no céu da imagem (à direita o leste, à esquerda o oeste) */
+  const DIA=D.poe.t-D.nasce.t, solG=$$("#svSol [data-sol]"); let desce=0;
+  function naFoto(){ const cel=innerWidth<=1020, X=cel?[1500,1500,448,444]:[1600,1600,402,400], Y=[660,-230,-28,310];
+    const u=tAtual==null?1:Math.max(0,Math.min(1,(tAtual-D.nasce.t)/DIA)), c=1-u, k=[c*c*c,3*c*c*u,3*c*u*u,u*u*u], z=A=>A.reduce((a,v,i)=>a+v*k[i],0);
+    solG.forEach(g=>{ g.setAttribute("transform",`translate(${f1(z(X))} ${f1(z(Y)+desce*190)}) scale(${cel?1.5:1})`); g.style.opacity=tAtual==null?0:1-desce*.6; }); }
+  function posSol(t){ tAtual=t; naFoto(); const s=$("#rzSol"), a=$("#rzAg");
     if(t==null){ s.style.opacity=0; a.textContent="Noite: o sol já se pôs a oeste"; return; }
     const p=D.em(t), [x,y]=xy(p); s.setAttribute("transform",`translate(${f1(x)} ${f1(y)})`); s.style.opacity=1;
-    a.textContent=`${SOLCALC.hora(t)} · sol ${p.alt>80?"quase a pino":"a "+NOMES[SOLCALC.rumo(p.az)]}`; }
-  function ir(t,dur){ cancelAnimationFrame(raf); if(t==null||tAtual==null||matchMedia("(prefers-reduced-motion: reduce)").matches){ posSol(t); return; }
-    const a=tAtual, t0=performance.now();
-    (function st(n){ const q=Math.max(0,Math.min(1,(n-t0)/dur)), e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2; posSol(a+(t-a)*e); if(q<1) raf=requestAnimationFrame(st); })(t0); }
-  function alvo(m,cedo){ if(m===2) return null;
-    if(m===1) return D.poe.t-30;                                                           // entardecer: pouco antes do pôr do sol
-    if(cedo) return 600;                                                                   // abertura do filme: do nascer até 10h
-    const ag=SOLCALC.agora(); return ag>D.nasce.t+20&&ag<D.poe.t-50?ag:600; }              // dia: agora (se for dia) ou 10h
-  function setModo(m,cedo){ const k=cedo&&m===0?"manha":m; if(k===modo) return; modo=k;
-    if(m===0){ cancelAnimationFrame(raf); posSol(D.nasce.t); }                             // dia: o sol sempre nasce no leste e percorre o arco
-    ir(alvo(m,cedo), m===0&&!cedo?2000:1100); }
-  return { modo:setModo, get dados(){ return D; } };
+    a.textContent=`${SOLCALC.hora(t)} · sol ${p.alt>80?"quase a pino":NOMES[SOLCALC.rumo(p.az)].replace(/^(norte|sul)$/,"o $1").replace(/^/,"a").replace(/^a(?!o )/,"a ")}`; }
+  const parado=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function anima(dur,passo,fim){ const t0=performance.now();
+    (function st(n){ const q=Math.max(0,Math.min(1,(n-t0)/dur)); passo(q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2); if(q<1) raf=requestAnimationFrame(st); else if(fim) fim(); })(t0); }
+  function ir(t,dur){ cancelAnimationFrame(raf);
+    if(t==null&&tAtual!=null&&!parado()){ const a=tAtual, d0=desce;                            // noite: termina o arco e some atrás dos prédios do oeste
+      anima(1000,e=>{ desce=d0+(1-d0)*e; posSol(a+(D.poe.t-a)*e); },()=>{ posSol(null); desce=0; }); return; }
+    desce=0; if(t==null||tAtual==null||parado()){ posSol(t); return; }
+    const a=tAtual; anima(dur,e=>posSol(a+(t-a)*e)); }
+  function alvo(m){ if(m===2) return null;
+    if(m===1) return D.poe.t-90;                                                           // entardecer: o sol descendo a oeste, ainda acima das torres e do título
+    const ag=SOLCALC.agora(); return ag>D.nasce.t+20&&ag<D.poe.t-90?ag:720; }              // dia: agora (se for dia) ou meio-dia
+  function setModo(m){ if(m===modo) return; modo=m;
+    if(m===0&&!parado()){ cancelAnimationFrame(raf); desce=0; posSol(D.nasce.t); }         // dia: o sol nasce no leste e passa por cima do prédio
+    ir(alvo(m), m===0?2600:1500); }
+  function filme(q){ modo="filme"; cancelAnimationFrame(raf); desce=Math.max(0,Math.min(1,(q-1)/.35));   // abertura: o sol acompanha o vídeo, do nascer ao pôr
+    posSol(q>=1.35?null:D.nasce.t+DIA*Math.max(0,Math.min(1,q))); }
+  return { modo:setModo, filme, ajusta:naFoto, get dados(){ return D; } };
 })();
 const HERO = (()=>{
   const NF=SITE.andares, stage=$("#stage"), tip=$("#ftip"), rail=$("#rail"), scene=$("#scene"), B=document.body;
@@ -1110,6 +1134,7 @@ const HERO = (()=>{
       let s=Math.min(Math.max(H/1080,W/1920),(H-64)/990,(freeR-freeL)/1010); const oy=H-1000*s; let ox=(freeL+freeR)/2-975*s;
       if(1920*s<W) ox=(W-1920*s)/2; else ox=Math.min(0,Math.max(W-1920*s,ox)); Object.assign(SC,{s,ox,oy}); }
     Object.assign(scene.style,{width:1920*SC.s+"px",height:1080*SC.s+"px",left:SC.ox+"px",top:SC.oy+"px"});
+    Object.assign($("#svSol").style,{width:1920*SC.s+"px",height:1080*SC.s+"px",left:SC.ox+"px",top:SC.oy+"px"}); SOL.ajusta();
   }
   // a coluna de andares é posicionada só pelo CSS (centralizada); a linha dourada liga o andar da foto ao botão
   function layout(){ lay(); lead(); }
@@ -1129,7 +1154,7 @@ const HERO = (()=>{
       else v.pause(); };
     tick();
   }
-  const todUI=(t,cedo)=>{ $$("#tod button").forEach(b=>b.classList.toggle("on",+b.dataset.tod===t)); SOL.modo(t,cedo); };
+  const todUI=(t,cedo)=>{ $$("#tod button").forEach(b=>b.classList.toggle("on",+b.dataset.tod===t)); if(!cedo) SOL.modo(t); };
   function setMode(t,rate){ intro.stop(); mode=t; todUI(t); B.classList.toggle("night",t===2); if(t!==2){ hov=0; select(0); hideTip(); } paint(); seekTo(t,rate); }
   $$("#tod button").forEach(b=>b.onclick=()=>setMode(+b.dataset.tod));
   v.addEventListener("loadeddata",()=>{ ready=true; v.classList.add("ready"); if(typeof intro!=="undefined"&&!intro.on) v.currentTime=TT(mode); },{once:true});
@@ -1157,7 +1182,7 @@ const HERO = (()=>{
     const FASES=["Manhã","Tarde","Entardecer","Anoitecer"], fx=$("#fase");
     const etapa=c=>c<.75?0:(c<1.75?1:(c<3.3?2:3));
     function tick(){ if(!on) return; const c=v.currentTime, d=v.duration||6;
-      todUI(fase(c),true);                                     // na abertura, a manhã mostra o sol nascendo
+      todUI(fase(c),true); SOL.filme(c/3.4);                   // na abertura o sol acompanha o vídeo: nasce no leste e se põe no oeste
       const e=etapa(c); if(fx.dataset.e!=e){ fx.dataset.e=e; fx.classList.remove("on"); void fx.offsetWidth; fx.textContent=FASES[e]; fx.classList.add("on"); }
       v.playbackRate=c<.75?.95:(c<1.75?1.25:1.8);             // abertura rápida (~3,5 s); manhã e tarde um pouco mais lentas
       if(c>=d-.06||v.ended){ fim(); return; }
